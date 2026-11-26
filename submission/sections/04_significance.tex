@@ -1,0 +1,45 @@
+\clearpage
+\section{Significance \& Long-Term Impact}
+\label{sec:impact}
+
+To our knowledge, \titlename{} is the first framework that makes \emph{both} the DRAM interface and the memory controller flexible enough to adopt new DRAM techniques without repeated hardware modifications.
+\titlename{} changes \emph{how} a new DRAM technique reaches real systems.
+Today, a technique reaches systems only after a new DRAM standard and a new memory controller design, a process that can take many years and may never complete.
+With \titlename{}, a technique reaches systems through a DRAM vendor's definition of a custom command and a system designer's configuration of the memory controller.
+We believe this shift will influence how DRAM-based systems are designed, standardized, and researched for years to come.
+The need for it grows over time, as the next paragraph explains.
+
+\noindent\textbf{DRAM problems keep appearing after deployment.}
+Many critical DRAM problems are discovered \emph{after} systems are deployed.
+RowHammer~\cite{kim2014flipping} was demonstrated on DRAM chips that were already in the field, and new read disturbance phenomena such as RowPress~\cite{luo2023rowpress} and ColumnDisturb~\cite{yuksel2025columndisturb} keep appearing as DRAM technology scales~\cite{kim2020revisiting, mutlu2023fundamentally}.
+Each new phenomenon may need a new mitigation, and a mitigation that needs new commands or controller logic cannot reach deployed systems today.
+\titlename{} allows vendors and system designers to deploy such mitigations post-fabrication.
+As DRAM scaling continues, we expect the gap between discovering a problem and deploying its solution to become more important, and \titlename{} directly reduces this gap.
+
+\subsection{Industry Impact}
+\titlename{} requires a \emph{single}, \emph{small} change to the DRAM standard.
+The change uses reserved DDR5 command encodings, requires no additional pins, and adds \emph{only} 5 flip-flops and fewer than 24 gates to the DRAM chip.
+After this one-time change, DRAM vendors can differentiate their products with new functionality, such as in-DRAM computation or more efficient maintenance, without waiting for agreement among all stakeholders~\cite{patel2024rethinking, hassan2024smd}.
+Processor vendors can support DRAM chips from many vendors, and update this support as new chips and techniques appear, without a new controller design.
+This decoupling of DRAM innovation from standardization and controller design cycles can give the memory industry a faster and more open path from a new idea to a product.
+It is especially valuable for systems that stay in the field for a long time, such as datacenter servers~\cite{siddiqua2017lifetime} and space systems~\cite{curiosity}.
+
+\subsection{Research Impact}
+Decades of research propose DRAM techniques that improve performance, energy efficiency, and robustness, yet few of them are adopted in real systems~\cite{mutlu2014research, patel2024rethinking}.
+\titlename{} lowers the barrier between such research and practice.
+We believe \titlename{} will inspire research in at least four directions.
+
+\noindent\textbf{Deployable DRAM techniques.}
+Researchers can design new techniques that target \titlename{}'s primitives and are deployable on systems that support \titlename{}, and use our open-source implementation to evaluate them.
+
+\noindent\textbf{Combining techniques.}
+\titlename{} allows multiple techniques to run in one system.
+This motivates future work on how to choose, combine, and prioritize techniques at runtime based on workload behavior.
+
+\noindent\textbf{Richer primitives.}
+Our primitives may not capture all possible techniques.
+Two important extensions are coordination across banks, which processing-near-memory techniques require, and feedback from DRAM, which enables online profiling of retention and read disturbance characteristics.
+
+\noindent\textbf{Rethinking the memory interface.}
+\titlename{} shows that a small, one-time, structural change to the interface can replace many functional changes.
+We hope and expect this principle will inspire academia and industry to rethink how future memory interfaces, including those of emerging memory technologies, are standardized.

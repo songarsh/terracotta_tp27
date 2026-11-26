@@ -1,0 +1,6 @@
+{
+  "enabledPlugins": {
+    "onur@skillhub": true,
+    "mock-review@skillhub": true
+  }
+}

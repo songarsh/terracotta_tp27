@@ -1,0 +1,16 @@
+# Group-internal samples (prior Top Picks submissions): keep local, never push.
+samples/
+
+# The MICRO'26 paper is its own repo: git@github.com:songarsh/terracotta_paper.git
+original/
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc

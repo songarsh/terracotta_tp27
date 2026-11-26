@@ -1,0 +1,31 @@
+\section{Key Results}
+\label{sec:results}
+
+We design \titlename{} for a DDR5-based system~\cite{jedecddr5, jedecddr5c}.
+We implement four techniques from four distinct domains on \titlename{}:
+(i)~PRADA~\cite{shin2024prada} (PuD),
+(ii)~MoPAC-C~\cite{vittal2025mopac} (low-cost read disturbance mitigation),
+(iii)~MASA~\cite{kim2012case} (subarray-level parallelism), and
+(iv)~ChargeCache~\cite{hassan2016chargecache} (latency reduction).
+We compare each \titlename{}-based implementation to a dedicated custom implementation of the same technique and to a baseline system without the technique, using Ramulator~2.0~\cite{luo2024ramulator2} and DRAMPower~\cite{chandrasekar2011improved, drampowergithub}.
+We report the fraction of the custom implementation's performance benefit over the baseline that \titlename{} retains.
+Our evaluation yields three key results.
+
+\noindent\textbf{Performance.}
+\titlename{} retains almost all of the performance benefit of custom implementations.
+For four-core workload mixes, \titlename{} retains 96.0\%, 96.7\%, and 96.4\% of the benefit of custom MoPAC-C, MASA, and ChargeCache, respectively.
+\titlename{}-based PRADA retains 96.9\% of custom PRADA's speedup over a CPU baseline (13.36$\times$ vs.\ 13.79$\times$).
+For single-core workloads, \titlename{} retains 87.7\%--92.7\% of the benefit.
+The absolute gap is small in every case: for example, \titlename{}-based MASA performs \emph{only} 0.51\% lower than custom MASA.
+
+\noindent\textbf{Composition without modification.}
+\titlename{} lets a system add a technique through configuration alone.
+A \titlename{}-based composition of ChargeCache and MASA outperforms \titlename{}-based ChargeCache and MASA alone by 6.4\% and 1.4\%, respectively, for single-core workloads, and retains 95.9\% of the benefit of a custom composition for four-core workload mixes.
+As a result, a deployed system improves its performance by adding a technique without any interface or controller hardware change.
+
+\noindent\textbf{Low overheads.}
+\titlename{}'s flexibility comes at low cost.
+First, it incurs \emph{only} 0.6\%--3.2\% DRAM energy overhead over custom implementations.
+Second, its programmable controller incurs \emph{only} 0.03\% die area and 0.56\% thermal design power overhead on a high-end server processor~\cite{intelemeraldrapids}, on top of a controller that already supports the four techniques.
+Third, its DRAM-side command decoder adds \emph{only} 5 flip-flops and fewer than 24 gates.
+\titlename{} is freely available at \url{https://github.com/CMU-SAFARI/Terracotta}.
