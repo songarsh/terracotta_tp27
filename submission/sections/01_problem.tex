@@ -1,26 +1,26 @@
 \section{Problem: Adopting New DRAM Techniques}
 \label{sec:problem}
 
-DRAM is the dominant main memory technology in modern computing systems, yet it continues to limit system performance, energy efficiency, and robustness~\cite{mutlu2014research, mutlu2023fundamentally, kim2014flipping, kim2020revisiting}.
-To mitigate these limitations, many prior works propose \emph{DRAM techniques} that change how DRAM is operated.
+DRAM~\newtext{\cite{dennard1968field, dennard1974design}} is the dominant main memory technology in modern computing systems~\newtext{\citescaling{}}, yet it continues to limit system performance, energy efficiency, and robustness~\newtext{\citebottleneck{}}.
+To mitigate these limitations, many prior works propose \emph{DRAM techniques} that change how DRAM is operated~\newtext{\citetechniques{}}.
 These techniques
-(i)~perform computation inside DRAM, i.e., processing-using-DRAM (PuD)~\cite{seshadri2013rowclone, seshadri2017ambit, shin2024prada},
-(ii)~perform low-cost maintenance operations such as read disturbance mitigation and refresh~\cite{liu2012raidr, vittal2025mopac},
-(iii)~expose the parallelism across DRAM subarrays to the memory controller~\cite{kim2012case}, and
-(iv)~reduce DRAM access latency~\cite{hassan2016chargecache, hassan2019crow}.
+(i)~perform computation inside DRAM, i.e., processing-using-DRAM (PuD)~\newtext{\citepum{}},
+(ii)~perform low-cost maintenance operations such as read disturbance mitigation and refresh~\newtext{\citemaintenance{}},
+(iii)~expose the parallelism across DRAM subarrays to the memory controller~\newtext{\citeparallel{}}, and
+(iv)~reduce DRAM access latency~\newtext{\citelatency{}}.
 
 A DRAM technique typically requires changes to two parts of the system.
-First, it often needs \emph{new DRAM commands}, which change the DRAM interface.
-Second, it needs \emph{new memory controller logic} that decides when to use the technique and how to perform it.
+First, it often needs \emph{new DRAM commands}, which change the DRAM interface~\newtext{\technewcommands{}}.
+Second, it needs \emph{new memory controller logic} that decides when to use the technique and how to perform it~\newtext{\techctrlmod{}}.
 Today, both the DRAM interface and the memory controller are \emph{rigid}: their commands and control logic are fixed at design time.
 
 This rigidity creates two obstacles to adopting a new technique.
-First, a new command requires a new DRAM standard, which requires agreement among \emph{all} stakeholders of the standard, such as DRAM vendors and system designers.
+First, a new command requires a new DRAM standard~\newtext{\citeddr{}}, which requires agreement among \emph{all} stakeholders of the standard, such as DRAM vendors and system designers.
 These stakeholders often have conflicting goals and interests~\cite{patel2022case, patel2024rethinking, saroiu2022price, hassan2024smd}.
 As a result, a technique that benefits only a subset of stakeholders may never be standardized.
 Second, even after a technique is standardized, systems that are already deployed \emph{cannot} adopt it, because their interface and controller cannot change.
-Such systems remain in the field for many years~\cite{siddiqua2017lifetime, saroiu2026from}.
-In this time, new techniques may become essential, for example to mitigate newly discovered read disturbance phenomena~\cite{kim2014flipping, luo2023rowpress, yuksel2025columndisturb} or to serve the fast-changing memory demands of machine learning workloads.
-Together, these two obstacles deprive computing systems of performance, energy efficiency, and security improvements that are already known~\cite{patel2024rethinking, hassan2024smd, frigo2020trrespass, jattke2022blacksmith, saroiu2026from}.
+Such systems remain in the field for many years~\newtext{\cite{siddiqua2017lifetime, saroiu2026from, micronproduct, ramexchangelegacy}}.
+In this time, new techniques may become essential, for example to mitigate newly discovered read disturbance phenomena~\cite{kim2014flipping, luo2023rowpress, yuksel2025columndisturb} or to serve the fast-changing memory demands of machine learning workloads~\newtext{\cite{jouppi2021ten, jouppi2023tpu, boroumand2018google, boroumand2021google, ghose2019processing, kim2025pimba, ahn2015scalable, besta2021sisa, gu2025pim, he2025papi, park2024attacc}}.
+Together, these two obstacles deprive computing systems of performance, energy efficiency, and security improvements that are already known~\newtext{\cite{patel2024rethinking, hassan2024smd, frigo2020trrespass, jattke2022blacksmith, saroiu2026from, taneja2026from, kim2020revisiting}}.
 
 \noindent\textbf{Our goal} is to reduce the repeated DRAM interface and memory controller modifications that hinder or slow down the deployment of diverse DRAM techniques.

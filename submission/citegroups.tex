@@ -1,0 +1,256 @@
+% Citation-group macros copied verbatim from the MICRO'26 paper
+% (original/macros.tex and original/tables/use_cases.tex), so the summary
+% cites the same blocks as the paper. \cite here is the [Cn] macro of main.tex.
+\newcommand{\citescaling}{\cite{mutlu2013memory, mutlu2014research, patel2022case, patel2024rethinking,
+    mutlu2017rowhammer
+}}
+
+\newcommand{\citebottleneck}{\cite{
+    mutlu2013memory, mutlu2014research, mutlu2017rowhammer,
+    mutlu2025memory, mutlu2024memory,
+    mutlu2022modern, mutlu2025modernprimerprocessingmemory, mutlu2019processing,
+    mutlu2019rowhammer, mutlu2019enabling, mutlu2020intelligentdate, mutlu2023fundamentally,
+    yuksel2026memory, ghose2019processing,
+    patel2022case, patel2024rethinking,
+    hong2010memory,
+    wilkes2001memory, sigarch1995-wulf-memwall,
+    kanev2015profiling, dean2013tail, ferdman2012clearing,
+    ghose2018your, vogelsang2010understanding, wang2016reducing, pandiyan2014quantifying,
+    ahn2015scalable, ahn2023retrospective, ahn2015pim, koppula2019eden, boroumand2018google,
+    seshadri2013rowclone,seshadri2017ambit,
+    kim2014flipping, luo2023rowpress, yuksel2025columndisturb, canpolat2025chronus,
+    kim2020revisiting, olgun2025variable, luo2026dejavu, frigo2020trrespass,
+    yuksel2025pudhammer,
+    qureshi2015avatar,liu2013experimental, mutlu2023retrospectiveexperimental,
+    kim2012case,
+    chang2017thesis, lee2016reducing,
+    patel2019understanding
+}}
+
+\newcommand{\citedatamovement}{\cite{
+    ghose2019processing, kanev2015profiling, dean2013tail, ferdman2012clearing,
+    boroumand2018google,
+    pandiyan2014quantifying,
+    oliveira2021damov,
+    ahn2015scalable, ahn2023retrospective
+}}
+
+% \newcitegroup{name}{keys} defines \cite<name>; \citetechniques cites the union of all groups.
+% Key order sets the reference numbering, so keep it.
+\ExplSyntaxOn
+\cs_generate_variant:Nn \seq_gconcat:NNN { NNc }
+\seq_new:N \g_tc_alltech_seq
+\seq_new:N \g_tc_groupnames_seq
+\cs_new_protected:Npn \tc_cite_group:n #1
+  { \exp_args:Nx \cite { \seq_use:cn { g_tc_group_#1_seq } { , } } }
+\NewDocumentCommand \newcitegroup { m m }
+  {
+    \seq_new:c { g_tc_group_#1_seq }
+    \seq_gset_from_clist:cn { g_tc_group_#1_seq } {#2}
+    \seq_gremove_duplicates:c { g_tc_group_#1_seq }
+    \cs_new_protected:cpx { cite #1 } { \tc_cite_group:n {#1} }
+    \seq_gput_right:Nn \g_tc_groupnames_seq {#1}
+    \seq_gconcat:NNc \g_tc_alltech_seq \g_tc_alltech_seq { g_tc_group_#1_seq }
+    \seq_gremove_duplicates:N \g_tc_alltech_seq
+  }
+\NewDocumentCommand \citetechniques { }
+  { \exp_args:Nx \cite { \seq_use:Nn \g_tc_alltech_seq { , } } }
+\ExplSyntaxOff
+
+\newcitegroup{pum}{
+    mutlu2019processing, mutlu2025modernprimerprocessingmemory, mutlu2022modern, mutlu2024memory, mutlu2025memory,
+    seshadri2017ambit, seshadri2016buddy, yuksel2024functionally, yuksel2024simultaneous, xin2020elp2im, besta2021sisa,
+    li2017drisa, li2018scope, deng2018dracc, angizi2019graphide, oliveira2022accelerating,
+    hajinazar2021simdram, kim2019drange, gao2019computedram, gao2022fracdram, olgun2021quac,
+    kubo2024bulk, yuksel2024pulsar, nadig2026conduit, bostanci2022drstrange, ali2020inmemory,
+    jahshan2024majork, garzon2026cadm, yaron2026bindram, angizi2019redram, zhou2022redlut,
+    afifi2024artemis, delima2026count2multiply, li2025pimsum, kubo2025mvdram, kubo2025pudtune,
+    zhou2022lt, tokuda2026clutch, kim2018the, baser2026indram, soleimani2025wisedram,
+    seshadri2013rowclone, shin2024prada, shin2023thesis, oliveira2024mimdram, ferreira2022pluto,
+    deng2019lacc, oliveira2025proteus, seshadri2015fast,
+    seshadri2016processing, seshadri2019dram, olgun2022pidram, tokuda2026pudghost
+}
+
+\newcitegroup{maintenance}{
+    kim2014flipping, kim2020revisiting, frigo2020trrespass, canpolat2025chronus,
+    yuksel2025columndisturb, luo2023rowpress, olgun2025variable, yuksel2025pudhammer, luo2026dejavu,
+    mutlu2019retrospective, mutlu2023retrospectiveflipping, hassan2021utrr, marazzi2022protrr, brasser2017can, chakraborty2019deep,
+    son2017making, gomez2016dram, konoth2018zebram, kim2019effective, wu2019protecting,
+    aweke2016anvil, zhang2022softtrr, van2018guardion, loughlin2022moesiprime, enomoto2022efficient,
+    ajorpaz2022evax, naseredini2022alarm, joardar2022machine, zhang2020leveraging, kang2020cattwo,
+    bennett2021panopticon, yaglikci2021security, han2021surround, saroiu2022configure, park2022row,
+    wi2023shadow, bock2019rip, gude2023defending, orosa2021deeper, marazzi2023rega,
+    loughlin2021stop, joardar2022learning, taneja2026mirza, qureshi2025moat, taneja2025dream,
+    lin2025cncprac, jaleel2024pride, qureshi2025mint, wu2026apt, qureshi2026salt, qureshi2026coda,
+    taneja2025roguerfm, qureshi2025autoprac, lang2023blaster, lu2025counterpoint, woo2025qprac,
+    wi2026rowarmor, alajmi2026dynamic, wang2026flipshield, qureshi2026elppir, hong2023dsac,
+    du2025divide, saxena2025citadel, jattke2025mcsee, bostanci2025revisiting, kim2026sok,
+    wang2026scaledisturb, woo2026loaded, kim2026pvac, lee2026beyond, rh-cisco, rh-apple, rh-hp,
+    rh-lenovo, ghasempour2015armor, saroiu2022price,
+    hassan2024smd, lee2019twice, seyedzadeh2017cbt, canpolat2024understanding, qureshi2022hydra,
+    fisch2017dram, wang2019detect, you2019mrloc, juffinger2023csi, manzhosov2022revisiting,
+    devaux2021method, fakhrzadehgan2022safeguard, woo2023scalable, kim2023ddr5, wang2021discreet,
+    yaglikci2021blockhammer, canpolat2024breakhammer, yaglikci2024spatial, vig2018rapid,
+    lee2021cryoguard, kakolyris2026columnkeeper, bostanci2025understanding, saxena2024start,
+    saxena2023pt, saxena2024rubix, saxena2024impress, greenfield2012throttling,
+    greenfield2014method, bains2016row, qazi2025dram, woo2025dapper, woo2025when,
+    tugrul2025understanding, taneja2026from, saroiu2026from,
+    bains2015rowref, bains2016distributed, bains15method, hassan2019crow, vittal2025mopac,
+    seyedzadeh2018cbt, park2020graphene, kim2022mithril, kim2014architectural, bostanci2024comet,
+    olgun2024abacus, saileshwar2022randomized, saxena2022aqua, yaglikci2022hira,
+    qureshi2015avatar,
+    chang2014improving,
+    zhang2014cream, cui2014dtail, riho2014partial, bhati2015flexible,
+    liu2012raidr, mutlu2023retrospectiveraidr, nair2014refresh, baek2014refresh, das2018vrl, bhati2013coordinated,
+    emma2008rethinking, ghosh2007smart, isen2009eskimo, kim2003block, liu2012flikker,
+    mukundan2013understanding, nair2013case, patel2005energy, stuecheli2010elastic, khan2016parbor,
+    khan2017detecting, venkatesan2006retention, kim2020charge, nguyen2018nonblocking,
+    kwon2021reducing, han2014data, choi2020reducing,
+    jung2015omitting, kim2000dynamic, luo2014characterizing, khan2014efficacy, bhati2016dram,
+    liu2013experimental, mutlu2023retrospectiveexperimental,
+    saleh1990reliability, schroeder2009dram, meza2015revisiting, sridharan2012study,
+    sridharan2015memory, rooney2019micron,
+    patel2017reaper, patel2021harp, khan2016case, sharifi2017online, gong2018duo, nair2013archshield
+}
+
+\newcitegroup{parallel}{
+    kim2012case, zhang2014cream, lym2018eruca,
+    yaglikci2022hira, chang2014improving, ryu2026piat
+}
+
+\newcitegroup{latency}{
+    chang2016low,
+    hassan2016chargecache, lu2015improving, shin2014nuat, lee2013tiered, lee2017design,
+    lee2015adaptive, son2013reducing, kim2018solar, chandrasekar2014exploiting, choi2015multiple,
+    lee2024agiledram,
+    wang2018reducing, qin2024reducing,
+    luo2020clrdram, seongil2014rowbuffer, wang2020figaro, du2024fasa, hassan2019crow
+}
+
+\newcitegroup{others}{
+    olgun2024sectored, zhang2014half, oconnor2017fine, orosa2021codic
+}
+
+\newcommand{\citeramulator}{\cite{ramulator2github, kim2015ramulator, luo2024ramulator2, ramulatorgithub, bostanci2026cleaning, bostanci2026extended, luo2026ramulator2.1,ramulatorsharp}}
+\newcommand{\citeddrstd}{\cite{jedecddr, jedec2012ddr3, jedec2020ddr4, jedecddr5, jedecddr5c, jedec2015lpddr4, jedec2020lpddr5, jedec2015hbm, jedec2021hbm}}
+\newcommand{\citeddr}{\cite{jedecddr, jedec2012ddr3, jedec2020ddr4, jedecddr5, jedecddr5c, jedec2015lpddr4, jedec2020lpddr5, jedec2015hbm, jedec2021hbm,ramulator2github, kim2015ramulator, luo2024ramulator2, ramulatorgithub, bostanci2026cleaning, bostanci2026extended, luo2026ramulator2.1, ramulatorsharp}}
+\newcommand{\citeddrrfu}{\cite{jedecddr, jedec2012ddr3, jedec2020ddr4, jedecddr5, jedecddr5c, jedec2015lpddr4, jedec2020lpddr5, jedec2015hbm, jedec2021hbm}}
+\newcommand{\citeweightedspeedup}{\cite{snavely2000symbiotic, eyerman2008systemlevel, michaud2012demystifying}}
+\newcommand{\citedrampower}{\cite{chandrasekar2011improved, drampowergithub}}
+\newcommand{\citepnm}{\cite{farmahini2015nda, devaux2019true, ke2022near, shin2018mcdram, cho2020mcdramv2, ahn2015scalable, ahn2023retrospective,
+    ahn2015pim, besta2021sisa, gao2016hrl,babarinsa2015jafar, kwon202120nm, lee2021hardware,
+    kal2023aespa,he2020newton,lee20221ynm,kwon2022system,yoon2025splitsync,yu2025compass,heo2024neupims,
+    kim2025pimba,he2025papi,gu2025pim}}
+
+\newcommand{\citeaiml}{\cite{
+    boroumand2021google,kwon2022system,he2020newton,lee20221ynm,kwon202120nm,lee2021hardware,
+    he2025papi,gu2025pim,kim2025pimba,park2024attacc,heo2024neupims,li2024specpim,nair2026early,
+    kal2023aespa,yu2025compass,shin2018mcdram, cho2020mcdramv2
+}}
+
+\newcommand{\technewcommands}{\cite{
+    seshadri2013rowclone, shin2024prada, shin2023thesis, oliveira2024mimdram, ferreira2022pluto,
+    deng2019lacc, oliveira2025proteus, seshadri2015fast,
+    bains2015rowref, bains2016distributed, bains15method, hassan2019crow, vittal2025mopac,
+    zhang2014cream, cui2014dtail, riho2014partial, bhati2015flexible,
+    lym2018eruca, kim2012case,
+    wang2020figaro, chang2016low, du2024fasa, wang2018reducing, qin2024reducing, luo2020clrdram,
+    seongil2014rowbuffer,
+    olgun2024sectored, zhang2014half, oconnor2017fine, orosa2021codic
+}}
+
+\newcommand{\techctrlmod}{\cite{
+    kim2014flipping, luo2023rowpress, yuksel2025columndisturb, canpolat2025chronus,
+    yuksel2025pudhammer,
+    qureshi2015avatar,
+    yuksel2024functionally, yuksel2024simultaneous, xin2020elp2im, besta2021sisa, seshadri2016buddy,
+    li2017drisa, li2018scope, deng2018dracc, angizi2019graphide, oliveira2022accelerating,
+    kubo2024bulk, yuksel2024pulsar, nadig2026conduit, bostanci2022drstrange, ali2020inmemory,
+    jahshan2024majork, garzon2026cadm, yaron2026bindram, angizi2019redram, zhou2022redlut,
+    afifi2024artemis, delima2026count2multiply, li2025pimsum, kubo2025mvdram, kubo2025pudtune,
+    zhou2022lt, tokuda2026clutch, kim2018the, baser2026indram, soleimani2025wisedram, olgun2021quac,
+    kim2019drange, gao2019computedram, gao2022fracdram, seshadri2017ambit, seshadri2013rowclone,
+    shin2024prada, shin2023thesis, oliveira2024mimdram, ferreira2022pluto, deng2019lacc,
+    oliveira2025proteus, seshadri2015fast, hajinazar2021simdram,
+    hassan2024smd, lee2019twice, seyedzadeh2017cbt, canpolat2024understanding, qureshi2022hydra,
+    fisch2017dram, wang2019detect, you2019mrloc, juffinger2023csi, manzhosov2022revisiting,
+    devaux2021method, fakhrzadehgan2022safeguard, woo2023scalable, kim2023ddr5, wang2021discreet,
+    yaglikci2021blockhammer, canpolat2024breakhammer, yaglikci2024spatial, vig2018rapid,
+    lee2021cryoguard, kakolyris2026columnkeeper, bostanci2025understanding, saxena2024start,
+    saxena2023pt, saxena2024rubix, saxena2024impress, greenfield2012throttling,
+    greenfield2014method, bains2016row, qazi2025dram, woo2025dapper, woo2025when,
+    tugrul2025understanding, taneja2026from, saroiu2026from, bains2015rowref, bains2016distributed,
+    bains15method, hassan2019crow, vittal2025mopac, seyedzadeh2018cbt, park2020graphene,
+    kim2022mithril, kim2014architectural, bostanci2024comet, olgun2024abacus,
+    saileshwar2022randomized, saxena2022aqua, yaglikci2022hira,
+    chang2014improving, zhang2014cream, cui2014dtail, riho2014partial, bhati2015flexible,
+    liu2012raidr, mutlu2023retrospectiveraidr, nair2014refresh, baek2014refresh, das2018vrl, bhati2013coordinated,
+    emma2008rethinking, ghosh2007smart, isen2009eskimo, kim2003block, liu2012flikker,
+    mukundan2013understanding, nair2013case, patel2005energy, stuecheli2010elastic, khan2016parbor,
+    khan2017detecting, venkatesan2006retention, kim2020charge, nguyen2018nonblocking,
+    kwon2021reducing, han2014data, choi2020reducing,
+    patel2017reaper, sharifi2017online, gong2018duo, nair2013archshield, patel2021harp,
+    khan2016case,
+    ryu2026piat, lym2018eruca, kim2012case,
+    wang2020figaro, chang2016low, du2024fasa, hassan2016chargecache, lu2015improving, shin2014nuat,
+    lee2013tiered, lee2017design, lee2015adaptive, kim2018solar, son2013reducing,
+    chandrasekar2014exploiting, choi2015multiple, lee2024agiledram, luo2020clrdram,
+    seongil2014rowbuffer,
+    olgun2024sectored, zhang2014half, oconnor2017fine, orosa2021codic
+}}
+
+% Rows of Table 1 (tab:techniques). \newusecasegroup{name}{keys} defines \cite<name>;
+% \citeanalyzedtechniques cites the union, and the two \num* macros count rows and keys.
+% Loaded in the preamble because the introduction cites the union before the table.
+\ExplSyntaxOn
+\cs_generate_variant:Nn \seq_gconcat:NNN { NNc }
+\seq_new:N \g_tc_analyzed_seq
+\seq_new:N \g_tc_ucnames_seq
+\int_new:N \g_tc_uccites_int
+\cs_new_protected:Npn \tc_cite_uc:n #1
+  { \exp_args:Nx \cite { \seq_use:cn { g_tc_uc_#1_seq } { , } } }
+\NewDocumentCommand \newusecasegroup { m m }
+  {
+    \seq_new:c { g_tc_uc_#1_seq }
+    \seq_gset_from_clist:cn { g_tc_uc_#1_seq } {#2}
+    \seq_gremove_duplicates:c { g_tc_uc_#1_seq }
+    \cs_new_protected:cpx { cite #1 } { \tc_cite_uc:n {#1} }
+    \seq_gput_right:Nn \g_tc_ucnames_seq {#1}
+    \int_gadd:Nn \g_tc_uccites_int { \seq_count:c { g_tc_uc_#1_seq } }
+    \seq_gconcat:NNc \g_tc_analyzed_seq \g_tc_analyzed_seq { g_tc_uc_#1_seq }
+    \seq_gremove_duplicates:N \g_tc_analyzed_seq
+  }
+\NewDocumentCommand \citeanalyzedtechniques { }
+  { \exp_args:Nx \cite { \seq_use:Nn \g_tc_analyzed_seq { , } } }
+\cs_new:Npn \tc_count_text:n #1
+  {
+    \int_case:nnF {#1}
+      {
+        {0}{zero} {1}{one} {2}{two} {3}{three} {4}{four}
+        {5}{five} {6}{six} {7}{seven} {8}{eight} {9}{nine}
+      }
+      { \int_eval:n {#1} }
+  }
+\cs_new:Npn \numanalyzedcategories
+  { \tc_count_text:n { \seq_count:N \g_tc_ucnames_seq } }
+\cs_new:Npn \numanalyzedtechniquescited
+  { \tc_count_text:n { \g_tc_uccites_int } }
+\ExplSyntaxOff
+
+\newusecasegroup{pud}{seshadri2017ambit, seshadri2013rowclone, shin2024prada, gao2022fracdram, gao2019computedram}
+
+% kim2014flipping is in rows 2 and 7 on purpose: 32 row entries, 31 distinct keys.
+\newusecasegroup{probrd}{vittal2025mopac, kim2014flipping}
+
+\newusecasegroup{salp}{kim2012case, chang2014improving, yaglikci2022hira}
+
+\newusecasegroup{latred}{chang2016low, wang2020figaro, hassan2019crow, lee2013tiered, hassan2016chargecache,
+    du2024fasa, shin2014nuat, lu2015improving}
+
+\newusecasegroup{fga}{oconnor2017fine, zhang2014half, olgun2024sectored}
+
+\newusecasegroup{rng}{kim2019drange, olgun2021quac}
+
+\newusecasegroup{detrd}{kim2014flipping, seyedzadeh2018cbt, park2020graphene, kim2022mithril,
+    kim2014architectural, saxena2022aqua, saileshwar2022randomized, olgun2024abacus, bostanci2024comet}
+

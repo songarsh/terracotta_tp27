@@ -19,7 +19,7 @@
     \vspace{-3mm}
 \end{figure*}
 
-We analyze 32 DRAM techniques across seven categories and observe that their DRAM commands and memory controller workflows are \emph{similar}.
+We analyze 32 DRAM techniques across seven categories~\newtext{\citeanalyzedtechniques{}} and observe that their DRAM commands and memory controller workflows are \emph{similar}.
 Our \textbf{key idea} is to capture these similarities in a small set of \emph{primitives} that DRAM vendors and system designers can independently use to implement a wide variety of DRAM techniques.
 To this end, we propose \emph{\titlename{}}, a new memory control framework with two flexible components:
 (i)~\emph{custom command extensions} to the DRAM interface and
@@ -27,7 +27,7 @@ To this end, we propose \emph{\titlename{}}, a new memory control framework with
 
 \noindent\textbf{Custom command extensions.}
 DRAM commands of many techniques share one structure.
-For example, PRADA~\cite{shin2024prada} adds a command that activates a row without sense amplification, and CROW~\cite{hassan2019crow} adds a command that copies one row into another.
+For example, PRADA~\newtext{\cite{shin2024prada, shin2023thesis}} adds a command that activates a row without sense amplification, and CROW~\cite{hassan2019crow} adds a command that copies one row into another.
 Both commands perform an operation in a specific part of the DRAM chip (e.g., one bank) on one or more operands (e.g., row addresses).
 \titlename{} captures this structure with three primitives:
 (i)~the \emph{operation type},
@@ -56,12 +56,12 @@ First, ChargeCache~\cite{hassan2016chargecache} reduces latency and needs \emph{
 Its state is a metadata table of recently precharged rows.
 Its update inserts the open row into this table on every precharge, and loads reduced timing constraints into the timers on an activation to a tracked row.
 Its trigger looks up the table when an activation is scheduled and, on a hit, marks the request for faster access.
-Second, PRADA~\cite{shin2024prada} performs in-DRAM computation and needs a new command.
+Second, PRADA~\newtext{\cite{shin2024prada, shin2023thesis}} performs in-DRAM computation and needs a new command.
 Its action issues a custom command that activates a row without sense amplification, and its timers enforce the timing constraints of this new command.
 Both techniques run on the same hardware, which differs only in how it is configured.
 
 \noindent\textbf{Key benefits.}
 \titlename{} provides three key benefits to DRAM vendors and system designers.
 First, a DRAM vendor can implement a technique that it (or its partners) sees fit \emph{without} the approval of all stakeholders of the DRAM standard.
-Second, vendors and system designers can keep their designs proprietary while still collaborating beyond the standard.
+Second, vendors and system designers can keep their designs proprietary while still collaborating beyond the standard~\newtext{\cite{kim2020revisiting, patel2024rethinking, patel2022case, saroiu2022price, mutlu2024memory, mutlu2025memory, mutlu2022modern, mutlu2025modernprimerprocessingmemory}}.
 Third, a system designer can choose among DRAM chips that implement different techniques as performance, energy efficiency, and security needs change, which enables differentiation across vendors.

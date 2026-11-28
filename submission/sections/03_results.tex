@@ -4,11 +4,11 @@
 \newtext{\noindent\textbf{Methodology.}
 We evaluate whether \titlename{} retains the benefits that DRAM techniques provide with custom implementations.
 We select one representative technique from each of four domains:
-(i)~PRADA~\cite{shin2024prada} (PuD),
+(i)~PRADA~\cite{shin2024prada, shin2023thesis} (PuD),
 (ii)~MoPAC-C~\cite{vittal2025mopac} (low-cost read disturbance mitigation),
 (iii)~MASA~\cite{kim2012case} (subarray-level parallelism), and
 (iv)~ChargeCache~\cite{hassan2016chargecache} (latency reduction).
-We extend Ramulator~2.0~\cite{luo2024ramulator2} with DRAMPower~\cite{chandrasekar2011improved, drampowergithub} to model a \titlename{}-based and a custom implementation of each technique in a DDR5-based system~\cite{jedecddr5, jedecddr5c}.
+We extend Ramulator~2.0~\citeramulator{} with DRAMPower~\cite{chandrasekar2011improved, drampowergithub} to model a \titlename{}-based and a custom implementation of each technique in a DDR5-based system~\cite{jedecddr5, jedecddr5c}.
 To keep the comparison fair, \titlename{}-based implementations pay a two-cycle memory controller latency from our register-transfer level (RTL) synthesis and a command latency that grows with the number of payloads.
 In contrast, we optimistically assume two cycles for each new command of a custom implementation.
 We evaluate 57 single-core workloads from five benchmark suites, 60 four-core workload mixes in five memory-intensity groups, and five microbenchmarks for PRADA.

@@ -3,14 +3,59 @@
 \input{packages}
 \input{macros}
 \input{ccmap}
+\input{citegroups}
 
 % The CFP lets us cite the conference paper's references as [C1], [C2], ...
-% without re-listing them. \cite{key1,key2} prints [Cn1, Cn2] sorted, using
-% ccmap.tex. An unknown key prints a red "C??" so it cannot ship unnoticed.
+% without re-listing them. \cite{key1,key2} prints the [Cn] numbers from
+% ccmap.tex, sorted, without duplicates, and with runs of three or more
+% compressed to a range, as the paper's cite package does: [C3--C7,C9,C10].
+% An unknown key prints a red "C??" so it cannot ship unnoticed.
 \ExplSyntaxOn
 \seq_new:N \l__cc_seq
+\int_new:N \l__cc_start_int
+\int_new:N \l__cc_prev_int
+\bool_new:N \l__cc_first_bool
+\cs_new_protected:Npn \__cc_item:n #1
+  {
+    \bool_if:NTF \l__cc_first_bool
+      { \bool_set_false:N \l__cc_first_bool }
+      { , \penalty 0 }
+    #1
+  }
+\cs_new_protected:Npn \__cc_flush:
+  {
+    \int_compare:nNnTF \l__cc_start_int = \l__cc_prev_int
+      { \__cc_item:n { C \int_use:N \l__cc_start_int } }
+      {
+        \int_compare:nNnTF { \l__cc_prev_int - \l__cc_start_int } = { 1 }
+          {
+            \__cc_item:n { C \int_use:N \l__cc_start_int }
+            \__cc_item:n { C \int_use:N \l__cc_prev_int }
+          }
+          { \__cc_item:n { C \int_use:N \l__cc_start_int \textendash C \int_use:N \l__cc_prev_int } }
+      }
+  }
+\cs_new_protected:Npn \__cc_step:n #1
+  {
+    \int_compare:nNnTF {#1} = { 0 }
+      { \__cc_item:n { \textcolor{red}{C??} } }
+      {
+        \int_compare:nNnTF \l__cc_start_int = { 0 }
+          { \int_set:Nn \l__cc_start_int {#1} \int_set:Nn \l__cc_prev_int {#1} }
+          {
+            \int_compare:nNnTF {#1} = { \l__cc_prev_int + 1 }
+              { \int_set:Nn \l__cc_prev_int {#1} }
+              {
+                \__cc_flush:
+                \int_set:Nn \l__cc_start_int {#1}
+                \int_set:Nn \l__cc_prev_int {#1}
+              }
+          }
+      }
+  }
 \RenewDocumentCommand \cite { m }
   {
+    \group_begin:
     \seq_clear:N \l__cc_seq
     \clist_map_inline:nn {#1}
       {
@@ -18,10 +63,17 @@
           { \seq_put_right:Nx \l__cc_seq { \use:c { cc@ \tl_trim_spaces:n {##1} } } }
           { \seq_put_right:Nn \l__cc_seq { 0 } }
       }
+    \seq_remove_duplicates:N \l__cc_seq
     \seq_sort:Nn \l__cc_seq
       { \int_compare:nNnTF {##1} > {##2} { \sort_return_swapped: } { \sort_return_same: } }
-    [ \seq_map_indexed_inline:Nn \l__cc_seq
-        { \int_compare:nNnT {##1} > {1} { ,~ } \int_compare:nNnTF {##2} = {0} { \textcolor{red}{C??} } { C##2 } } ]
+    \int_zero:N \l__cc_start_int
+    \int_zero:N \l__cc_prev_int
+    \bool_set_true:N \l__cc_first_bool
+    [
+    \seq_map_inline:Nn \l__cc_seq { \__cc_step:n {##1} }
+    \int_compare:nNnF \l__cc_start_int = { 0 } { \__cc_flush: }
+    ]
+    \group_end:
   }
 \ExplSyntaxOff
 
