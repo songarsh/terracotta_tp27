@@ -1,28 +1,27 @@
 \section{\titlename{}}
 \label{sec:terracotta}
 
-We analyze 32 DRAM techniques across seven \newtext{different} categories~\newtext{\citeanalyzedtechniques{}} and observe that their DRAM commands and memory controller workflows are \emph{similar}.
+We analyze 32 DRAM techniques \newtext{from diverse domains}~\newtext{\citeanalyzedtechniques{}} and observe that their DRAM commands and memory controller workflows are \emph{similar}.
 Our \textbf{key idea} is to \newtext{leverage these similarities to compose a set of} \emph{primitives} that DRAM vendors and system designers can independently use to implement a \newtext{diverse set} of DRAM techniques.
 To this end, we propose \emph{\titlename{}}, a new memory control framework with two flexible components:
 (i)~\emph{custom command extensions} to the DRAM interface and
 (ii)~a \emph{programmable memory controller}.
 
 \noindent\textbf{Custom command extensions.}
-DRAM commands of many techniques share one structure.
+\newtext{We observe that the} DRAM commands of many techniques share one structure.
 For example, PRADA~\newtext{\cite{shin2024prada, shin2023thesis}} adds a command that activates a row without sense amplification, and CROW~\cite{hassan2019crow} adds a command that copies one row into another.
 Both commands perform an operation in a specific part of the DRAM chip (e.g., one bank) on one or more operands (e.g., row addresses).
 \titlename{} captures this structure with three primitives:
 (i)~the \emph{operation type},
 (ii)~the \emph{target DRAM locality}, and
 (iii)~the \emph{payload}.
-\titlename{} extends the DRAM interface \emph{once} with a standardized encoding of these three fields.
+\titlename{} extends the DRAM interface \emph{once} with a standardized encoding of these three \newtext{primitives}.
 The encoding fixes only the \emph{structure} of a custom command (i.e., the position and width of each field).
 Each DRAM vendor defines the \emph{meaning} of the operation types its chips support.
 As a result, a vendor can expose a new DRAM functionality without another interface change and without the approval of all stakeholders.
-The encoding uses reserved command encodings of the DDR5 standard~\cite{jedecddr5, jedecddr5c} and requires \emph{no} additional pins.
 
 \noindent\textbf{Programmable memory controller.}
-The memory controller workflows of many techniques share one structure as well.
+\newtext{We observe that the} memory controller workflows of many techniques share one structure.
 For example, ChargeCache~\cite{hassan2016chargecache} and CROW~\cite{hassan2019crow} both reduce activation latency for rows whose cells hold high charge.
 Both require the controller to track eligible rows, check each incoming request against them, and issue a lower-latency operation on a match.
 \titlename{} decomposes such workflows into four primitives.
@@ -42,5 +41,20 @@ System designers program these primitives to support a new technique \emph{after
     \vspace{-5mm}
     \caption{\titlename{}'s programmable memory controller primitives (state, triggers, updates, and actions) and how they interact.}
     \label{fig:primitives}
-    \vspace{-3mm}
 \end{figure}
+
+\newtext{\noindent\textbf{Implementation.}
+A key challenge in implementing \titlename{} is balancing the flexibility needed to support diverse DRAM techniques with the hardware complexity required to provide that flexibility.
+The custom command encoding can use command encoding space that DRAM standards reserve for future use~\citeddrrfu{}, or add pins to the command/address (C/A) bus for a larger encoding space at the cost of additional area.
+The controller logic can range from programmable tables to Coarse-Grained Reconfigurable Arrays (CGRAs)~\cite{karunaratne2017hycube, wang2019hycube, kim2012ulp, whatmough2021smiv, prabhakar2017plasticine}, embedded Field Programmable Gate Arrays (FPGAs)~\cite{kumar2021post, li2023duet}, and in-order cores~\cite{riscvmini-github}.
+We implement \titlename{} for a DDR5-based system~\cite{jedecddr5, jedecddr5c} with two design choices that keep hardware complexity low.
+First, the custom command encoding uses DDR5's reserved command encoding space and requires \emph{no} additional pins.
+A custom command consists of a \emph{header}, which carries the operation type and the target DRAM locality, followed by one payload for each operand.
+Each header and payload occupies one C/A bus cycle.
+Second, the memory controller implements state with metadata tables and timers.
+Each technique has a 64-entry metadata table and 16 programmable timers in each bank.
+The memory controller implements each of the other three primitives with a hardware unit.
+Each hardware unit looks up a programmable table with each incoming command or request, and performs the operation that the matching entry specifies.
+Our register-transfer level (RTL) synthesis (\secref{sec:results}) shows that triggers add two cycles to the critical path of the memory controller.
+Updates and actions remain off the critical path.
+Sections~6.2--6.4 of our MICRO 2026 paper describe the microarchitecture, system support, and security of \titlename{}'s components.}

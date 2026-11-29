@@ -11,7 +11,7 @@ We select one representative technique from each of four domains:
 (iii)~MASA~\cite{kim2012case}, a subarray-level parallelism technique, and
 (iv)~ChargeCache~\cite{hassan2016chargecache}, a latency reduction technique.
 We extend Ramulator~2.0~\citeramulator{} with DRAMPower~\cite{chandrasekar2011improved, drampowergithub} to model a \titlename{}-based and a custom implementation of each technique in a DDR5-based system~\cite{jedecddr5, jedecddr5c}.
-To keep the comparison fair, \titlename{}-based implementations pay a two-cycle memory controller latency from our register-transfer level (RTL) synthesis and a command latency that grows with the number of payloads.
+To keep the comparison fair, we model the two-cycle trigger latency and one C/A bus cycle for each header and payload of a \titlename{}-based implementation.
 In contrast, we optimistically assume two cycles for each new command of a custom implementation.
 We evaluate 60 four-core workload mixes built from 57 workloads of five benchmark suites, and five PRADA microbenchmarks that run across 32 banks.}
 
