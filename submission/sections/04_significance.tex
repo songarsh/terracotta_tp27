@@ -5,7 +5,7 @@
 To our knowledge, \titlename{} is the first framework that makes \emph{both} the DRAM interface and the memory controller flexible enough to adopt new DRAM techniques without repeated hardware modifications.
 \titlename{} changes \emph{how} a new DRAM technique reaches real systems.
 Today, a technique reaches systems only after a new DRAM standard and a new memory controller design, a process that can take many years and may never complete.
-With \titlename{}, a technique reaches systems through a DRAM vendor's definition of a custom command and a system designer's configuration of the memory controller.
+With \titlename{}, a technique reaches systems through \newtext{a custom command that a DRAM vendor defines and a memory controller that a system designer programs}.
 We believe this shift will influence how DRAM-based systems are designed, standardized, and researched for years to come.
 The need for it grows over time, as the next paragraph explains.
 
@@ -21,11 +21,12 @@ As DRAM scaling continues, we expect the gap between discovering a problem and d
 The change uses reserved DDR5 command encodings, requires no additional pins, and adds \emph{only} 5 flip-flops and fewer than 24 gates to the DRAM chip.
 After this one-time change, DRAM vendors can differentiate their products with new functionality, such as in-DRAM computation or more efficient maintenance, without waiting for agreement among all stakeholders~\cite{patel2024rethinking, hassan2024smd}.
 Processor vendors can support DRAM chips from many vendors, and update this support as new chips and techniques appear, without a new controller design.
+\newtext{Both can collaborate beyond the standard while keeping their designs proprietary~\cite{kim2020revisiting, patel2024rethinking, patel2022case, saroiu2022price, mutlu2024memory, mutlu2025memory, mutlu2022modern, mutlu2025modernprimerprocessingmemory}.}
 This decoupling of DRAM innovation from standardization and controller design cycles can give the memory industry a faster and more open path from a new idea to a product.
 It is especially valuable for systems that stay in the field for a long time, such as datacenter servers~\cite{siddiqua2017lifetime} and space systems~\newtext{\cite{curiosity, spaceflightcuriosity, berger2001the, 3dradiationtolerantsdram, 3dradiationtolerantddr2, 3dradiationtolerantddr3, parker, bepicolombo, mars2020, emit, voyager}}.
 
 \subsection{Research Impact}
-Decades of research propose DRAM techniques that improve performance, energy efficiency, and robustness~\newtext{\citetechniques{}}, yet few of them are adopted in real systems~\cite{mutlu2014research, patel2024rethinking}.
+Decades of research propose DRAM techniques that improve performance, energy efficiency, and \newtext{security}~\newtext{\citetechniques{}}, yet few of them are adopted in real systems~\cite{mutlu2014research, patel2024rethinking}.
 \titlename{} lowers the barrier between such research and practice.
 We believe \titlename{} will inspire research in at least four directions.
 

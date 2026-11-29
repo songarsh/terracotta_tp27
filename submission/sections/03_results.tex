@@ -4,7 +4,7 @@
 \newtext{\noindent\textbf{Methodology.}
 We evaluate whether \titlename{} retains the benefits that DRAM techniques provide with custom implementations.
 We select one representative technique from each of four domains:
-(i)~PRADA~\cite{shin2024prada, shin2023thesis} (PuD),
+(i)~PRADA~\cite{shin2024prada, shin2023thesis} (processing-using-DRAM),
 (ii)~MoPAC-C~\cite{vittal2025mopac} (low-cost read disturbance mitigation),
 (iii)~MASA~\cite{kim2012case} (subarray-level parallelism), and
 (iv)~ChargeCache~\cite{hassan2016chargecache} (latency reduction).
@@ -26,7 +26,7 @@ For single-core workloads, \titlename{} retains 87.7\%--92.7\% of the benefit.
 The absolute gap is small in every case: for example, \titlename{}-based MASA performs \emph{only} 0.51\% lower than custom MASA.
 
 \noindent\textbf{Composition without modification.}
-\titlename{} lets a system add a technique through configuration alone.
+\titlename{} lets a system add a technique \newtext{by programming the memory controller} alone.
 A \titlename{}-based composition of ChargeCache and MASA outperforms \titlename{}-based ChargeCache and MASA alone by 6.4\% and 1.4\%, respectively, for single-core workloads, and retains 95.9\% of the benefit of a custom composition for four-core workload mixes.
 As a result, a deployed system improves its performance by adding a technique without any interface or controller hardware change.
 

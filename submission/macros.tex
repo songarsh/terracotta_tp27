@@ -7,3 +7,10 @@
 % Text added in the current review round is printed in blue; remove the color before submission.
 \newcommand{\newtext}[1]{{\color{blue}#1}}
 \hyphenation{Terra-cotta Charge-Cache}
+% Numbered circle callouts, copied from the paper's macros.tex.
+\definecolor{desertrose}{RGB}{255, 235, 225}
+\definecolor{espresso}{rgb}{0.23, 0.15, 0.14}
+\newcommand*\circled[1]{%
+    \leavevmode\unskip\nobreak\hspace{0.15em}%
+    \tikz[baseline=(char.base)]{%
+        \node[shape=circle, draw=espresso, fill=desertrose, minimum size=1em,inner sep=0.5pt] (char) {\textcolor{espresso}{#1}};}}

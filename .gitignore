@@ -14,3 +14,7 @@ original/
 *.out
 *.synctex.gz
 *.toc
+
+# Local builds into the source folder (the submitted PDF is terracotta_toppicks27.pdf)
+submission/main.pdf
+build/
