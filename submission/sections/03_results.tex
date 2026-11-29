@@ -1,38 +1,31 @@
 \section{Key Results}
 \label{sec:results}
 
-\newtext{\noindent\textbf{Methodology.}
+\newtext{We evaluate \titlename{} in two parts: (i)~performance and energy, and (ii)~hardware complexity.}
+
+\newtext{\noindent\textbf{Performance and energy.}
 We evaluate whether \titlename{} retains the benefits that DRAM techniques provide with custom implementations.
 We select one representative technique from each of four domains:
-(i)~PRADA~\cite{shin2024prada, shin2023thesis} (processing-using-DRAM),
-(ii)~MoPAC-C~\cite{vittal2025mopac} (low-cost read disturbance mitigation),
-(iii)~MASA~\cite{kim2012case} (subarray-level parallelism), and
-(iv)~ChargeCache~\cite{hassan2016chargecache} (latency reduction).
+(i)~PRADA~\cite{shin2024prada, shin2023thesis}, a processing-using-DRAM technique,
+(ii)~MoPAC-C~\cite{vittal2025mopac}, a low-cost read disturbance mitigation technique,
+(iii)~MASA~\cite{kim2012case}, a subarray-level parallelism technique, and
+(iv)~ChargeCache~\cite{hassan2016chargecache}, a latency reduction technique.
 We extend Ramulator~2.0~\citeramulator{} with DRAMPower~\cite{chandrasekar2011improved, drampowergithub} to model a \titlename{}-based and a custom implementation of each technique in a DDR5-based system~\cite{jedecddr5, jedecddr5c}.
 To keep the comparison fair, \titlename{}-based implementations pay a two-cycle memory controller latency from our register-transfer level (RTL) synthesis and a command latency that grows with the number of payloads.
 In contrast, we optimistically assume two cycles for each new command of a custom implementation.
-We evaluate 57 single-core workloads from five benchmark suites, 60 four-core workload mixes in five memory-intensity groups, and five microbenchmarks for PRADA.
-We use IPC and weighted speedup~\cite{snavely2000symbiotic, eyerman2008systemlevel, michaud2012demystifying} as single- and four-core performance metrics.
-We report the fraction of the custom implementation's performance improvement over a baseline system without the technique that \titlename{} retains.
-We synthesize \titlename{}'s RTL with OpenROAD~\cite{openroad} and the Nangate 45nm library~\cite{nangate45}, and scale the results to 10nm~\cite{satyabrata2021deepscaletool}.}
+We evaluate 60 four-core workload mixes built from 57 workloads of five benchmark suites, and five PRADA microbenchmarks that run across 32 banks.}
 
-Our evaluation yields three key results.
+\newtext{We make three key observations.
+First,} \titlename{} retains almost all of the performance benefit of custom implementations.
+\newtext{For in-DRAM computation operations across 32 banks, \titlename{}-based PRADA provides \emph{nearly identical} performance to custom PRADA.}
+For four-core workload mixes, \titlename{} retains 96.0\%, 96.7\%, and 96.4\% of the \newtext{performance improvement that} custom MoPAC-C, MASA, and ChargeCache \newtext{provide over a baseline system without the technique}, respectively.
+\newtext{Second,} \titlename{} lets a system add a technique \newtext{by programming the memory controller} alone.
+\newtext{For four-core workload mixes, a} \titlename{}-based composition of ChargeCache and MASA outperforms \titlename{}-based ChargeCache and MASA alone\newtext{, and retains 95.9\% of the benefit of a custom composition.
+We conclude that \titlename{} preserves the benefits of combining techniques and enables a system to provide additional benefits by adding techniques through firmware updates.
+Third,} \titlename{} incurs \emph{only} 0.6\%--3.2\% DRAM energy overhead over custom implementations.
 
-\noindent\textbf{Performance.}
-\titlename{} retains almost all of the performance benefit of custom implementations.
-For four-core workload mixes, \titlename{} retains 96.0\%, 96.7\%, and 96.4\% of the benefit of custom MoPAC-C, MASA, and ChargeCache, respectively.
-\titlename{}-based PRADA retains 96.9\% of custom PRADA's speedup over a CPU baseline (13.36$\times$ vs.\ 13.79$\times$).
-For single-core workloads, \titlename{} retains 87.7\%--92.7\% of the benefit.
-The absolute gap is small in every case: for example, \titlename{}-based MASA performs \emph{only} 0.51\% lower than custom MASA.
-
-\noindent\textbf{Composition without modification.}
-\titlename{} lets a system add a technique \newtext{by programming the memory controller} alone.
-A \titlename{}-based composition of ChargeCache and MASA outperforms \titlename{}-based ChargeCache and MASA alone by 6.4\% and 1.4\%, respectively, for single-core workloads, and retains 95.9\% of the benefit of a custom composition for four-core workload mixes.
-As a result, a deployed system improves its performance by adding a technique without any interface or controller hardware change.
-
-\noindent\textbf{Low overheads.}
-\titlename{}'s flexibility comes at low cost.
-First, it incurs \emph{only} 0.6\%--3.2\% DRAM energy overhead over custom implementations.
-Second, its programmable controller incurs \emph{only} 0.03\% die area and 0.56\% thermal design power overhead on a high-end server processor~\cite{intelemeraldrapids}, on top of a controller that already supports the four techniques.
-Third, its DRAM-side command decoder adds \emph{only} 5 flip-flops and fewer than 24 gates.
-\titlename{} is freely available at \url{https://github.com/CMU-SAFARI/Terracotta}.
+\newtext{\noindent\textbf{Hardware complexity.}
+\titlename{}'s flexibility comes at low hardware cost.
+We synthesize \titlename{}'s RTL with OpenROAD~\cite{openroad} and the Nangate 45nm library~\cite{nangate45}, and scale the results to 10nm~\cite{satyabrata2021deepscaletool}.
+First,} \titlename{}'s programmable controller incurs \emph{only} 0.03\% die area and 0.56\% thermal design power overhead on a high-end server processor~\cite{intelemeraldrapids}, on top of a controller that already supports the four techniques.
+\newtext{Second,} its DRAM-side command decoder adds \emph{only} 5 flip-flops and fewer than 24 gates.
