@@ -1,30 +1,30 @@
 \section{Motivation}
 \label{sec:problem}
 
-DRAM is the dominant main memory technology in modern computing systems, yet it continues to limit system performance, energy efficiency, and \newtext{security}~\newtext{\citebottleneck{}}.
-To mitigate these limitations, many prior works propose \emph{DRAM techniques} that change \newtext{the operation of DRAM}~\newtext{\citetechniques{}}.
+DRAM is the dominant main memory technology in modern computing systems, yet it continues to limit system performance, energy efficiency, and security~\citebottleneck{}.
+To mitigate these limitations, many prior works propose \emph{DRAM techniques} that change the operation of DRAM~\citetechniques{}.
 These techniques
-(i)~perform computation inside DRAM, i.e., processing-using-DRAM~\newtext{\citepum{}},
-(ii)~perform low-cost maintenance operations such as read disturbance mitigation and refresh~\newtext{\citemaintenance{}},
-(iii)~expose the parallelism across DRAM subarrays to the memory controller~\newtext{\citeparallel{}}, and
-(iv)~reduce DRAM access latency~\newtext{\citelatency{}}.
+(i)~perform computation inside DRAM, i.e., processing-using-DRAM~\citepum{},
+(ii)~perform low-cost maintenance operations such as read disturbance mitigation and refresh~\citemaintenance{},
+(iii)~expose the parallelism across DRAM subarrays to the memory controller~\citeparallel{}, and
+(iv)~reduce DRAM access latency~\citelatency{}.
 
-\newtext{DRAM techniques typically require modifications to two parts of the system: (i)~the DRAM interface and (ii)~the memory controller.}
-First, \newtext{several DRAM techniques expose DRAM functionalities to the memory controller via new, non-standard DRAM commands~\technewcommands{}, requiring modifications to the DRAM interface}.
-Second, \newtext{several DRAM techniques require memory controller hardware support to determine when to invoke and how to perform a DRAM technique}~\newtext{\techctrlmod{}}.
+DRAM techniques typically require modifications to two parts of the system: (i)~the DRAM interface and (ii)~the memory controller.
+First, several DRAM techniques expose DRAM functionalities to the memory controller via new, non-standard DRAM commands~\technewcommands{}, requiring modifications to the DRAM interface.
+Second, several DRAM techniques require memory controller hardware support to determine when to invoke and how to perform a DRAM technique~\techctrlmod{}.
 
-\newtext{The DRAM interface and controller modifications required by many DRAM techniques pose two adoption obstacles.}
-First, \newtext{a DRAM technique that needs a new DRAM command requires} a new DRAM standard~\newtext{\citeddr{}}.
-\newtext{A new standard requires} agreement among \emph{all} stakeholders of the standard, such as DRAM vendors and system designers, \newtext{who may have conflicting goals, approaches, and interests}~\cite{patel2022case, patel2024rethinking, saroiu2022price, hassan2024smd}.
-\newtext{This conflict can hinder the adoption of a technique that benefits a subset of stakeholders.}
-Second, \newtext{even if the stakeholders agree to support a DRAM technique in future computing systems, already-deployed systems cannot easily adopt it, because they remain in the field for several years~\cite{siddiqua2017lifetime, saroiu2026from, micronproduct, ramexchangelegacy}.
-During this time, new DRAM techniques may become valuable to address the changing memory demands of workloads such as artificial intelligence and machine learning~\cite{jouppi2021ten, jouppi2023tpu, boroumand2018google, boroumand2021google, ghose2019processing, kim2025pimba, ahn2015scalable, besta2021sisa, gu2025pim, he2025papi, park2024attacc}.}
+The DRAM interface and controller modifications required by many DRAM techniques pose two adoption obstacles.
+First, a DRAM technique that needs a new DRAM command requires a new DRAM standard~\citeddr{}.
+A new standard requires agreement among \emph{all} stakeholders of the standard, such as DRAM vendors and system designers, who may have conflicting goals, approaches, and interests~\cite{patel2022case, patel2024rethinking, saroiu2022price, hassan2024smd}.
+This conflict can hinder the adoption of a technique that benefits a subset of stakeholders.
+Second, even if the stakeholders agree to support a DRAM technique in future computing systems, already-deployed systems cannot easily adopt it, because they remain in the field for several years~\cite{siddiqua2017lifetime, saroiu2026from, micronproduct, ramexchangelegacy}.
+During this time, new DRAM techniques may become valuable to address the changing memory demands of workloads such as artificial intelligence and machine learning~\cite{jouppi2021ten, jouppi2023tpu, boroumand2018google, boroumand2021google, ghose2019processing, kim2025pimba, ahn2015scalable, besta2021sisa, gu2025pim, he2025papi, park2024attacc}.
 
-\newtext{Both obstacles stem from the rigidity of current DRAM interfaces and memory controllers, which support only the commands and control logic that their designers define at design time.
-Adopting $N$ DRAM techniques one after another therefore requires up to $N$ interface changes and $N$ memory controller redesigns.}
-\textbf{Our goal} is to reduce these \emph{repeated} \newtext{modifications, which hinder or slow down the adoption of diverse DRAM techniques and deprive computing systems of performance and energy efficiency improvements and essential security features}.
-\newtext{To achieve this goal, the memory system needs to be able to
+Both obstacles stem from the rigidity of current DRAM interfaces and memory controllers, which support only the commands and control logic that their designers define at design time.
+Adopting $N$ DRAM techniques one after another therefore requires up to $N$ interface changes and $N$ memory controller redesigns.
+\textbf{Our goal} is to reduce these \emph{repeated} modifications, which hinder or slow down the adoption of diverse DRAM techniques and deprive computing systems of performance and energy efficiency improvements and essential security features.
+To achieve this goal, the memory system needs to be able to
 (i)~support new DRAM commands \emph{without} a DRAM interface modification for each new command, and
-(ii)~implement memory controller support for new DRAM techniques even \emph{after} the controller is fabricated.}
+(ii)~implement memory controller support for new DRAM techniques even \emph{after} the controller is fabricated.
 
 % OPEN: worth adding the paper's PRADA and ChargeCache examples to the two-parts paragraph (03_motivation.tex:15, 17-18), about 4 lines.

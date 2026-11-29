@@ -1,9 +1,9 @@
 \section{Key Results}
 \label{sec:results}
 
-\newtext{We evaluate \titlename{} in two parts: (i)~performance and energy, and (ii)~hardware complexity.}
+We evaluate \titlename{} in two parts: (i)~performance and energy, and (ii)~hardware complexity.
 
-\newtext{\noindent\textbf{Performance and energy.}
+\noindent\textbf{Performance and energy.}
 We evaluate whether \titlename{} retains the benefits that DRAM techniques provide with custom implementations.
 We select one representative technique from each of four domains:
 (i)~PRADA~\cite{shin2024prada, shin2023thesis}, a processing-using-DRAM technique,
@@ -13,19 +13,19 @@ We select one representative technique from each of four domains:
 We extend Ramulator~2.0~\citeramulator{} with DRAMPower~\cite{chandrasekar2011improved, drampowergithub} to model a \titlename{}-based and a custom implementation of each technique in a DDR5-based system~\cite{jedecddr5, jedecddr5c}.
 To keep the comparison fair, we model the two-cycle trigger latency and one C/A bus cycle for each header and payload of a \titlename{}-based implementation.
 In contrast, we optimistically assume two cycles for each new command of a custom implementation.
-We evaluate 60 four-core workload mixes built from 57 workloads of five benchmark suites, and five PRADA microbenchmarks that run across 32 banks.}
+We evaluate 60 four-core workload mixes built from 57 workloads of five benchmark suites, and five PRADA microbenchmarks that run across 32 banks.
 
-\newtext{We make three key observations.
-First,} \titlename{} retains almost all of the performance benefit of custom implementations.
-\newtext{For in-DRAM computation operations across 32 banks, \titlename{}-based PRADA provides \emph{nearly identical} performance to custom PRADA.}
-For four-core workload mixes, \titlename{} retains 96.0\%, 96.7\%, and 96.4\% of the \newtext{performance improvement that} custom MoPAC-C, MASA, and ChargeCache \newtext{provide over a baseline system without the technique}, respectively.
-\newtext{Second,} \titlename{} lets a system add a technique \newtext{by programming the memory controller} alone.
-\newtext{For four-core workload mixes, a} \titlename{}-based composition of ChargeCache and MASA outperforms \titlename{}-based ChargeCache and MASA alone\newtext{, and retains 95.9\% of the benefit of a custom composition.
+We make three key observations.
+First, \titlename{} retains almost all of the performance benefit of custom implementations.
+For in-DRAM computation operations across 32 banks, \titlename{}-based PRADA provides \emph{nearly identical} performance to custom PRADA.
+For four-core workload mixes, \titlename{} retains 96.0\%, 96.7\%, and 96.4\% of the performance improvement that custom MoPAC-C, MASA, and ChargeCache provide over a baseline system without the technique, respectively.
+Second, \titlename{} lets a system add a technique by programming the memory controller alone.
+For four-core workload mixes, a \titlename{}-based composition of ChargeCache and MASA outperforms \titlename{}-based ChargeCache and MASA alone, and retains 95.9\% of the benefit of a custom composition.
 We conclude that \titlename{} preserves the benefits of combining techniques and enables a system to provide additional benefits by adding techniques through firmware updates.
-Third,} \titlename{} incurs \emph{only} 0.6\%--3.2\% DRAM energy overhead over custom implementations.
+Third, \titlename{} incurs \emph{only} 0.6\%--3.2\% DRAM energy overhead over custom implementations.
 
-\newtext{\noindent\textbf{Hardware complexity.}
+\noindent\textbf{Hardware complexity.}
 \titlename{}'s flexibility comes at low hardware cost.
 We synthesize \titlename{}'s RTL with OpenROAD~\cite{openroad} and the Nangate 45nm library~\cite{nangate45}, and scale the results to 10nm~\cite{satyabrata2021deepscaletool}.
-First,} \titlename{}'s programmable controller incurs \emph{only} 0.03\% die area and 0.56\% thermal design power overhead on a high-end server processor~\cite{intelemeraldrapids}, on top of a controller that already supports the four techniques.
-\newtext{Second,} its DRAM-side command decoder adds \emph{only} 5 flip-flops and fewer than 24 gates.
+First, \titlename{}'s programmable controller incurs \emph{only} 0.03\% die area and 0.56\% thermal design power overhead on a high-end server processor~\cite{intelemeraldrapids}, on top of a controller that already supports the four techniques.
+Second, its DRAM-side command decoder adds \emph{only} 5 flip-flops and fewer than 24 gates.

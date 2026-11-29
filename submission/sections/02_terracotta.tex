@@ -1,37 +1,37 @@
 \section{\titlename{}}
 \label{sec:terracotta}
 
-We analyze 32 DRAM techniques \newtext{from diverse domains}~\newtext{\citeanalyzedtechniques{}} and observe that their DRAM commands and memory controller workflows are \emph{similar}.
-Our \textbf{key idea} is to \newtext{leverage these similarities to compose a set of} \emph{primitives} that DRAM vendors and system designers can independently use to implement a \newtext{diverse set} of DRAM techniques.
+We analyze 32 DRAM techniques from diverse domains~\citeanalyzedtechniques{} and observe that their DRAM commands and memory controller workflows are \emph{similar}.
+Our \textbf{key idea} is to leverage these similarities to compose a set of \emph{primitives} that DRAM vendors and system designers can independently use to implement a diverse set of DRAM techniques.
 To this end, we propose \emph{\titlename{}}, a new memory control framework with two flexible components:
 (i)~\emph{custom command extensions} to the DRAM interface and
 (ii)~a \emph{programmable memory controller}.
 
 \noindent\textbf{Custom command extensions.}
-\newtext{We observe that the} DRAM commands of many techniques share one structure.
-For example, PRADA~\newtext{\cite{shin2024prada, shin2023thesis}} adds a command that activates a row without sense amplification, and CROW~\cite{hassan2019crow} adds a command that copies one row into another.
+We observe that the DRAM commands of many techniques share one structure.
+For example, PRADA~\cite{shin2024prada, shin2023thesis} adds a command that activates a row without sense amplification, and CROW~\cite{hassan2019crow} adds a command that copies one row into another.
 Both commands perform an operation in a specific part of the DRAM chip (e.g., one bank) on one or more operands (e.g., row addresses).
 \titlename{} captures this structure with three primitives:
 (i)~the \emph{operation type},
 (ii)~the \emph{target DRAM locality}, and
 (iii)~the \emph{payload}.
-\titlename{} extends the DRAM interface \emph{once} with a standardized encoding of these three \newtext{primitives}.
+\titlename{} extends the DRAM interface \emph{once} with a standardized encoding of these three primitives.
 The encoding fixes only the \emph{structure} of a custom command (i.e., the position and width of each field).
 Each DRAM vendor defines the \emph{meaning} of the operation types its chips support.
 As a result, a vendor can expose a new DRAM functionality without another interface change and without the approval of all stakeholders.
 
 \noindent\textbf{Programmable memory controller.}
-\newtext{We observe that the} memory controller workflows of many techniques share one structure.
+We observe that the memory controller workflows of many techniques share one structure.
 For example, ChargeCache~\cite{hassan2016chargecache} and CROW~\cite{hassan2019crow} both reduce activation latency for rows whose cells hold high charge.
 Both require the controller to track eligible rows, check each incoming request against them, and issue a lower-latency operation on a match.
 \titlename{} decomposes such workflows into four primitives.
-\newtext{\figref{fig:primitives} shows these primitives and how they interact.}
-\newtext{First, \emph{state} is the metadata and timers that a technique maintains (e.g., ChargeCache's table of recently precharged rows).
+\figref{fig:primitives} shows these primitives and how they interact.
+First, \emph{state} is the metadata and timers that a technique maintains (e.g., ChargeCache's table of recently precharged rows).
 Second, when the controller schedules a command or request~\circled{1}, a \emph{trigger} fires a technique if a condition over the request and a metadata lookup~\circled{2} holds (e.g., an activation targets a row in ChargeCache's table).
 Third, an \emph{update} maintains the metadata and timers~\circled{3} based on the commands the controller issues (e.g., ChargeCache inserts the open row into its table on a precharge and loads reduced timing constraints for a triggered activation).
-Fourth, if a technique needs a custom command~\circled{4}, an \emph{action} issues it (e.g., PRADA's command that activates a row without sense amplification).}
-System designers program these primitives to support a new technique \emph{after} the \newtext{controller} is fabricated, through a firmware update\newtext{, similar to how modern processors deploy microcode updates~\cite{intel32intel}}.
-\newtext{Table~1 of our MICRO 2026 paper shows how all 32 analyzed DRAM techniques map to \titlename{}'s primitives.}
+Fourth, if a technique needs a custom command~\circled{4}, an \emph{action} issues it (e.g., PRADA's command that activates a row without sense amplification).
+System designers program these primitives to support a new technique \emph{after} the controller is fabricated, through a firmware update, similar to how modern processors deploy microcode updates~\cite{intel32intel}.
+Table~1 of our MICRO 2026 paper shows how all 32 analyzed DRAM techniques map to \titlename{}'s primitives.
 
 % OPEN: redraw Fig. 1 as a two-row single-column figure for larger fonts (R14); labels print at about 5 pt.
 % OPEN: caption could say what the circled numbers mean (R14).
@@ -43,7 +43,7 @@ System designers program these primitives to support a new technique \emph{after
     \label{fig:primitives}
 \end{figure}
 
-\newtext{\noindent\textbf{Implementation.}
+\noindent\textbf{Implementation.}
 A key challenge in implementing \titlename{} is balancing the flexibility needed to support diverse DRAM techniques with the hardware complexity required to provide that flexibility.
 The custom command encoding can use command encoding space that DRAM standards reserve for future use~\citeddrrfu{}, or add pins to the command/address (C/A) bus for a larger encoding space at the cost of additional area.
 The controller logic can range from programmable tables to Coarse-Grained Reconfigurable Arrays (CGRAs)~\cite{karunaratne2017hycube, wang2019hycube, kim2012ulp, whatmough2021smiv, prabhakar2017plasticine}, embedded Field Programmable Gate Arrays (FPGAs)~\cite{kumar2021post, li2023duet}, and in-order cores~\cite{riscvmini-github}.
@@ -57,4 +57,4 @@ The memory controller implements each of the other three primitives with a hardw
 Each hardware unit looks up a programmable table with each incoming command or request, and performs the operation that the matching entry specifies.
 Our register-transfer level (RTL) synthesis (\secref{sec:results}) shows that triggers add two cycles to the critical path of the memory controller.
 Updates and actions remain off the critical path.
-Sections~6.2--6.4 of our MICRO 2026 paper describe the microarchitecture, system support, and security of \titlename{}'s components.}
+Sections~6.2--6.4 of our MICRO 2026 paper describe the microarchitecture, system support, and security of \titlename{}'s components.
