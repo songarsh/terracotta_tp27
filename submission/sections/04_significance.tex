@@ -3,22 +3,18 @@
 \label{sec:impact}
 
 To our knowledge, \titlename{} is the first framework that makes \emph{both} the DRAM interface and the memory controller flexible enough to adopt new DRAM techniques without repeated hardware modifications.
-\titlename{} changes \emph{how} a new DRAM technique reaches real systems.
+\newtext{\titlename{} is important for two key reasons.
+First,} \titlename{} changes \emph{how} a new DRAM technique reaches real systems.
 Today, a technique reaches systems only after a new DRAM standard and a new memory controller design, a process that can take many years and may never complete \newtext{(e.g., DDR5 took at least eight years to develop after DDR4~\cite{hassan2024smd})}.
 With \titlename{}, a technique reaches systems through a custom command that a DRAM vendor defines and a memory controller that a system designer programs.
-We believe this shift will influence how DRAM-based systems are designed, standardized, and researched for years to come.
-The need for it grows over time, as the next paragraph explains.
-
-\noindent\textbf{\newtext{Deployed systems keep needing new DRAM techniques.}}
-\newtext{Already-deployed systems need new DRAM techniques for three reasons.
-First, DRAM technology scaling worsens read disturbance~\cite{kim2020revisiting, mutlu2023fundamentally}, which calls for more efficient maintenance mechanisms.
-Second, new DRAM vulnerabilities appear \emph{after} systems are deployed.}
-RowHammer~\cite{kim2014flipping} was demonstrated on DRAM chips that were already in the field\newtext{, and recently on the GDDR6 memory of GPUs~\ncite{lin2025gpuhammer}.
-New} read disturbance phenomena such as RowPress~\cite{luo2023rowpress}\newtext{,} ColumnDisturb~\cite{yuksel2025columndisturb}\newtext{, and DejaVu~\cite{luo2026dejavu} followed}.
-\newtext{Third, the memory demands of workloads such as artificial intelligence and machine learning change~\cite{jouppi2021ten, jouppi2023tpu, boroumand2018google, boroumand2021google, ghose2019processing, kim2025pimba, ahn2015scalable, besta2021sisa, gu2025pim, he2025papi, park2024attacc}, which calls for new techniques that improve performance and energy efficiency.
+\newtext{Second, already-deployed systems keep needing new DRAM techniques for three reasons:
+(i)~DRAM technology scaling worsens read disturbance~\cite{kim2020revisiting, mutlu2023fundamentally}, which calls for more efficient maintenance mechanisms,
+(ii)~new DRAM vulnerabilities appear \emph{after} systems are deployed (e.g., RowHammer~\cite{kim2014flipping} on DRAM chips that were already in the field and on the GDDR6 memory of GPUs~\ncite{lin2025gpuhammer}, and new read disturbance phenomena such as RowPress~\cite{luo2023rowpress}, ColumnDisturb~\cite{yuksel2025columndisturb}, and DejaVu~\cite{luo2026dejavu}), and
+(iii)~the memory demands of workloads such as artificial intelligence and machine learning change~\cite{jouppi2021ten, jouppi2023tpu, boroumand2018google, boroumand2021google, ghose2019processing, kim2025pimba, ahn2015scalable, besta2021sisa, gu2025pim, he2025papi, park2024attacc}, which calls for new techniques that improve performance and energy efficiency.
 A technique that needs new commands or memory controller logic cannot reach deployed systems today.}
 \titlename{} allows vendors and system designers to deploy such \newtext{techniques} post-fabrication.
 As DRAM scaling continues, we expect the gap between discovering a problem and deploying its solution to become more important, and \titlename{} directly reduces this gap.
+We believe this shift will influence how DRAM-based systems are designed, standardized, and researched for years to come.
 
 
 % OPEN (VERIFY BEFORE KEEPING): the Sigries claims must be checked against the primary sources before they go in the paper.
@@ -49,7 +45,13 @@ It is especially valuable for systems that stay in the field for a long time, su
 \subsection{Research Impact}
 Decades of research propose DRAM techniques that improve performance, energy efficiency, and security~\citetechniques{}, yet few of them are adopted in real systems~\cite{mutlu2014research, patel2024rethinking}.
 \titlename{} lowers the barrier between such research and practice.
-We believe \titlename{} will inspire research in at least \newtext{six} directions.
+We believe \titlename{} will inspire research in at least \newtext{six} directions\newtext{:
+(i)~deployable DRAM techniques,
+(ii)~combining techniques,
+(iii)~richer primitives,
+(iv)~programmable memory controller design,
+(v)~programmable DRAM chips, and
+(vi)~rethinking the memory interface}.
 
 \noindent\textbf{Deployable DRAM techniques.}
 Researchers can design new techniques that target \titlename{}'s primitives and are deployable on systems that support \titlename{}, and use our open-source implementation to evaluate them.
