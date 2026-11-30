@@ -4,31 +4,52 @@
 
 To our knowledge, \titlename{} is the first framework that makes \emph{both} the DRAM interface and the memory controller flexible enough to adopt new DRAM techniques without repeated hardware modifications.
 \titlename{} changes \emph{how} a new DRAM technique reaches real systems.
-Today, a technique reaches systems only after a new DRAM standard and a new memory controller design, a process that can take many years and may never complete.
+Today, a technique reaches systems only after a new DRAM standard and a new memory controller design, a process that can take many years and may never complete \newtext{(e.g., DDR5 took at least eight years to develop after DDR4~\cite{hassan2024smd})}.
 With \titlename{}, a technique reaches systems through a custom command that a DRAM vendor defines and a memory controller that a system designer programs.
 We believe this shift will influence how DRAM-based systems are designed, standardized, and researched for years to come.
 The need for it grows over time, as the next paragraph explains.
 
-\noindent\textbf{DRAM problems keep appearing after deployment.}
-Many critical DRAM problems are discovered \emph{after} systems are deployed.
-RowHammer~\cite{kim2014flipping} was demonstrated on DRAM chips that were already in the field, and new read disturbance phenomena such as RowPress~\cite{luo2023rowpress} and ColumnDisturb~\cite{yuksel2025columndisturb} keep appearing as DRAM technology scales~\cite{kim2020revisiting, mutlu2023fundamentally}.
-Each new phenomenon may need a new mitigation, and a mitigation that needs new commands or controller logic cannot reach deployed systems today.
-\titlename{} allows vendors and system designers to deploy such mitigations post-fabrication.
+\noindent\textbf{\newtext{Deployed systems keep needing new DRAM techniques.}}
+\newtext{Already-deployed systems need new DRAM techniques for three reasons.
+First, DRAM technology scaling worsens read disturbance~\cite{kim2020revisiting, mutlu2023fundamentally}, which calls for more efficient maintenance mechanisms.
+Second, new DRAM vulnerabilities appear \emph{after} systems are deployed.}
+RowHammer~\cite{kim2014flipping} was demonstrated on DRAM chips that were already in the field\newtext{, and recently on the GDDR6 memory of GPUs~\ncite{lin2025gpuhammer}.
+New} read disturbance phenomena such as RowPress~\cite{luo2023rowpress}\newtext{,} ColumnDisturb~\cite{yuksel2025columndisturb}\newtext{, and DejaVu~\cite{luo2026dejavu} followed}.
+\newtext{Third, the memory demands of workloads such as artificial intelligence and machine learning change~\cite{jouppi2021ten, jouppi2023tpu, boroumand2018google, boroumand2021google, ghose2019processing, kim2025pimba, ahn2015scalable, besta2021sisa, gu2025pim, he2025papi, park2024attacc}, which calls for new techniques that improve performance and energy efficiency.
+A technique that needs new commands or memory controller logic cannot reach deployed systems today.}
+\titlename{} allows vendors and system designers to deploy such \newtext{techniques} post-fabrication.
 As DRAM scaling continues, we expect the gap between discovering a problem and deploying its solution to become more important, and \titlename{} directly reduces this gap.
+
+
+% OPEN (VERIFY BEFORE KEEPING): the Sigries claims must be checked against the primary sources before they go in the paper.
+%  - Sigries facts (Azure Cobalt 200, requirements R5 "flexibility via simple configuration changes" and R6) come only
+%    secondhand from Taneja & Qureshi, arXiv 2608.26072. We have not read Saroiu et al., ISCA 2026 [C216] itself.
+%  - Taneja & Qureshi did not attack a deployed system and estimated Sigries's parameters (the Sigries paper does not disclose them).
+%  - No evidence found that Microsoft updated the deployed Sigries after the attack ("adapted quickly" is unconfirmed).
+%  - Not checked whether Terracotta's primitives can express FiRM (SRAM filters, co-designed mode transitions).
+%  - The author will rewrite the whole Significance section; this paragraph also pushes the draft to 4 pages.
+\newtext{\noindent\textbf{Programmability is essential.}
+A recent industrial RowHammer defense shows why.
+Microsoft deployed Sigries in the memory controller of its Azure Cobalt 200 processor, and lists flexibility through simple configuration changes as a requirement for adoption~\cite{saroiu2026from}.
+Shortly after, an academic analysis showed that one of Sigries's mode transitions is insecure and proposed a fix that changes the memory controller logic, not only its parameters~\cite{taneja2026from}.
+A configurable memory controller cannot adopt such a fix, but with \titlename{}, it could reach deployed systems through a firmware update.}
 
 \subsection{Industry Impact}
 \titlename{} requires a \emph{single}, \emph{small} change to the DRAM standard.
 The change uses reserved DDR5 command encodings, requires no additional pins, and adds \emph{only} 5 flip-flops and fewer than 24 gates to the DRAM chip.
-After this one-time change, DRAM vendors can differentiate their products with new functionality, such as in-DRAM computation or more efficient maintenance, without waiting for agreement among all stakeholders~\cite{patel2024rethinking, hassan2024smd}.
+\newtext{After this one-time change, \titlename{} increases the autonomy of both DRAM vendors and system designers.}
+DRAM vendors can differentiate their products with new functionality, such as in-DRAM computation or more efficient maintenance, without waiting for agreement among all stakeholders~\cite{patel2024rethinking, hassan2024smd}.
 Processor vendors can support DRAM chips from many vendors, and update this support as new chips and techniques appear, without a new controller design.
 Both can collaborate beyond the standard while keeping their designs proprietary~\cite{kim2020revisiting, patel2024rethinking, patel2022case, saroiu2022price, mutlu2024memory, mutlu2025memory, mutlu2022modern, mutlu2025modernprimerprocessingmemory}.
+\newtext{System firmware programs the memory controller at boot time, and the memory controller falls back to standard DRAM operation if no valid configuration exists.
+\titlename{} does \emph{not} expand the system's attack surface beyond that of a dedicated custom memory controller.}
 This decoupling of DRAM innovation from standardization and controller design cycles can give the memory industry a faster and more open path from a new idea to a product.
 It is especially valuable for systems that stay in the field for a long time, such as datacenter servers~\cite{siddiqua2017lifetime} and space systems~\cite{curiosity, spaceflightcuriosity, berger2001the, 3dradiationtolerantsdram, 3dradiationtolerantddr2, 3dradiationtolerantddr3, parker, bepicolombo, mars2020, emit, voyager}.
 
 \subsection{Research Impact}
 Decades of research propose DRAM techniques that improve performance, energy efficiency, and security~\citetechniques{}, yet few of them are adopted in real systems~\cite{mutlu2014research, patel2024rethinking}.
 \titlename{} lowers the barrier between such research and practice.
-We believe \titlename{} will inspire research in at least four directions.
+We believe \titlename{} will inspire research in at least \newtext{six} directions.
 
 \noindent\textbf{Deployable DRAM techniques.}
 Researchers can design new techniques that target \titlename{}'s primitives and are deployable on systems that support \titlename{}, and use our open-source implementation to evaluate them.
@@ -41,7 +62,25 @@ This motivates future work on how to choose, combine, and prioritize techniques 
 \noindent\textbf{Richer primitives.}
 Our primitives may not capture all possible techniques.
 Two important extensions are coordination across banks, which processing-near-memory techniques require, and feedback from DRAM, which enables online profiling of retention and read disturbance characteristics.
+\newtext{Processing-near-memory techniques are a near-term target, because \titlename{}'s custom command extensions can already encode operations on predefined groups of banks, and only the memory controller needs to coordinate the banks.}
+
+\newtext{\noindent\textbf{Programmable memory controller design.}
+Our MICRO 2026 paper shows that reconfigurable logic, instead of programmable tables, supports richer control flow while largely preserving performance.
+Future work can explore this design space to balance flexibility and hardware cost.}
+
+\newtext{\noindent\textbf{Programmable DRAM chips.}
+Self-Managing DRAM~\cite{hassan2024smd} lets a DRAM chip perform maintenance operations autonomously.
+Combining it with \titlename{} could split a technique's control between the memory controller and the DRAM chip.
+A further step is a programmable DRAM chip whose control logic a vendor can update after deployment.}
 
 \noindent\textbf{Rethinking the memory interface.}
+\newtext{Large language model workloads already change how researchers design memory interfaces (e.g., RoMe accesses DRAM at row granularity~\ncite{nam2026rome}), which calls for flexible interfaces.}
 \titlename{} shows that a small, one-time, structural change to the interface can replace many functional changes.
 We hope and expect this principle will inspire academia and industry to rethink how future memory interfaces, including those of emerging memory technologies, are standardized.
+
+\newtext{\noindent\textbf{References}
+\begin{enumerate}[label={[\arabic*]}, leftmargin=*, itemsep=0pt, topsep=0pt, parsep=0pt]
+\footnotesize
+\item\label{nr:lin2025gpuhammer} C. S. Lin, J. Qu, and G. Saileshwar, ``GPUHammer: Rowhammer Attacks on GPU Memories are Practical,'' in \emph{USENIX Security}, 2025.
+\item\label{nr:nam2026rome} H. Nam, S. Baek, J. Kim, M. J. Kim, and J. H. Ahn, ``RoMe: Row Granularity Access Memory System for Large Language Models,'' in \emph{HPCA}, 2026.
+\end{enumerate}}
