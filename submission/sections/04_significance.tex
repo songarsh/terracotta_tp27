@@ -2,87 +2,73 @@
 \section{Significance \& Long-Term Impact}
 \label{sec:impact}
 
-To our knowledge, \titlename{} is the first framework that makes \emph{both} the DRAM interface and the memory controller flexible enough to adopt new DRAM techniques without repeated hardware modifications.
-\newtext{\titlename{} is important for two key reasons.
-First,} \titlename{} changes \emph{how} a new DRAM technique reaches real systems.
-Today, a technique reaches systems only after a new DRAM standard and a new memory controller design, a process that can take many years and may never complete \newtext{(e.g., DDR5 took at least eight years to develop after DDR4~\cite{hassan2024smd})}.
-With \titlename{}, a technique reaches systems through a custom command that a DRAM vendor defines and a memory controller that a system designer programs.
-\newtext{Second, already-deployed systems keep needing new DRAM techniques for three reasons:
-(i)~DRAM technology scaling worsens read disturbance~\cite{kim2020revisiting, mutlu2023fundamentally}, which calls for more efficient maintenance mechanisms,
-(ii)~new DRAM vulnerabilities appear \emph{after} systems are deployed (e.g., RowHammer~\cite{kim2014flipping} on DRAM chips that were already in the field and on the GDDR6 memory of GPUs~\ncite{lin2025gpuhammer}, and new read disturbance phenomena such as RowPress~\cite{luo2023rowpress}, ColumnDisturb~\cite{yuksel2025columndisturb}, and DejaVu~\cite{luo2026dejavu}), and
-(iii)~the memory demands of workloads such as artificial intelligence and machine learning change~\cite{jouppi2021ten, jouppi2023tpu, boroumand2018google, boroumand2021google, ghose2019processing, kim2025pimba, ahn2015scalable, besta2021sisa, gu2025pim, he2025papi, park2024attacc}, which calls for new techniques that improve performance and energy efficiency.
-A technique that needs new commands or memory controller logic cannot reach deployed systems today.}
-\titlename{} allows vendors and system designers to deploy such \newtext{techniques} post-fabrication.
-As DRAM scaling continues, we expect the gap between discovering a problem and deploying its solution to become more important, and \titlename{} directly reduces this gap.
-We believe this shift will influence how DRAM-based systems are designed, standardized, and researched for years to come.
+To our knowledge, \titlename{} is the first work that reduces the repeated DRAM interface and memory controller modifications that hinder the adoption of DRAM techniques.
+These modifications delay or prevent the performance, energy efficiency, and security benefits of new DRAM techniques from reaching both future and already-deployed computing systems.
 
+\noindent\textbf{Future computing systems.}
+Today, a system can adopt a new technique only after a new DRAM standard and a new memory controller design, a process that can take many years (e.g., DDR5~\cite{jedecddr5, jedecddr5c} took at least eight years to develop after DDR4~\cite{jedec2020ddr4, hassan2024smd}).
+With \titlename{}, a technique reaches future systems through a custom command that a DRAM vendor defines and a memory controller that a system designer programs, without an interface change or memory controller redesign for each technique.
 
-% OPEN (VERIFY BEFORE KEEPING): the Sigries claims must be checked against the primary sources before they go in the paper.
-%  - Sigries facts (Azure Cobalt 200, requirements R5 "flexibility via simple configuration changes" and R6) come only
-%    secondhand from Taneja & Qureshi, arXiv 2608.26072. We have not read Saroiu et al., ISCA 2026 [C216] itself.
-%  - Taneja & Qureshi did not attack a deployed system and estimated Sigries's parameters (the Sigries paper does not disclose them).
-%  - No evidence found that Microsoft updated the deployed Sigries after the attack ("adapted quickly" is unconfirmed).
-%  - Not checked whether Terracotta's primitives can express FiRM (SRAM filters, co-designed mode transitions).
-%  - The author will rewrite the whole Significance section; this paragraph also pushes the draft to 4 pages.
-\newtext{\noindent\textbf{Programmability is essential.}
-A recent industrial RowHammer defense shows why.
-Microsoft deployed Sigries in the memory controller of its Azure Cobalt 200 processor, and lists flexibility through simple configuration changes as a requirement for adoption~\cite{saroiu2026from}.
-Shortly after, an academic analysis showed that one of Sigries's mode transitions is insecure and proposed a fix that changes the memory controller logic, not only its parameters~\cite{taneja2026from}.
-A configurable memory controller cannot adopt such a fix, but with \titlename{}, it could reach deployed systems through a firmware update.}
+\noindent\textbf{Already-deployed computing systems.}
+Already-deployed systems \emph{cannot} adopt a new DRAM technique even after it is standardized.
+Yet, they may need new DRAM techniques for two reasons.
+First, the memory demands of workloads such as artificial intelligence and machine learning change~\cite{jouppi2021ten, jouppi2023tpu, boroumand2018google, boroumand2021google, ghose2019processing, kim2025pimba, ahn2015scalable, besta2021sisa, gu2025pim, he2025papi, park2024attacc}, which calls for new techniques that improve performance and energy efficiency.
+Second, researchers discover new DRAM vulnerabilities \emph{after} systems are deployed (e.g., RowPress~\cite{luo2023rowpress}, ColumnDisturb~\cite{yuksel2025columndisturb}, and DejaVu~\cite{luo2026dejavu}), and DRAM technology scaling worsens read disturbance~\cite{kim2020revisiting, mutlu2023fundamentally}, which calls for more efficient maintenance mechanisms.
+\titlename{} allows system designers to deploy memory controller support for such techniques post-fabrication.
+
+As DRAM technology scaling continues and the memory demands of workloads change, the gap between identifying new solutions and deploying them must shrink.
+\titlename{} reduces this gap.
+We believe that \titlename{} will influence how academia and industry design, standardize, and research DRAM-based systems for years to come.
+
 
 \subsection{Industry Impact}
-\titlename{} requires a \emph{single}, \emph{small} change to the DRAM standard.
-The change uses reserved DDR5 command encodings, requires no additional pins, and adds \emph{only} 5 flip-flops and fewer than 24 gates to the DRAM chip.
-\newtext{After this one-time change, \titlename{} increases the autonomy of both DRAM vendors and system designers.}
-DRAM vendors can differentiate their products with new functionality, such as in-DRAM computation or more efficient maintenance, without waiting for agreement among all stakeholders~\cite{patel2024rethinking, hassan2024smd}.
-Processor vendors can support DRAM chips from many vendors, and update this support as new chips and techniques appear, without a new controller design.
-Both can collaborate beyond the standard while keeping their designs proprietary~\cite{kim2020revisiting, patel2024rethinking, patel2022case, saroiu2022price, mutlu2024memory, mutlu2025memory, mutlu2022modern, mutlu2025modernprimerprocessingmemory}.
-\newtext{System firmware programs the memory controller at boot time, and the memory controller falls back to standard DRAM operation if no valid configuration exists.
-\titlename{} does \emph{not} expand the system's attack surface beyond that of a dedicated custom memory controller.}
-This decoupling of DRAM innovation from standardization and controller design cycles can give the memory industry a faster and more open path from a new idea to a product.
-It is especially valuable for systems that stay in the field for a long time, such as datacenter servers~\cite{siddiqua2017lifetime} and space systems~\cite{curiosity, spaceflightcuriosity, berger2001the, 3dradiationtolerantsdram, 3dradiationtolerantddr2, 3dradiationtolerantddr3, parker, bepicolombo, mars2020, emit, voyager}.
+We believe that \titlename{}'s flexible memory control framework decouples DRAM innovation from standardization and memory controller design cycles, giving the industry a faster and more open path from new ideas to products.
+
+Today, DRAM standardization and memory controller modifications hinder the deployment of DRAM techniques.
+A new DRAM command requires agreement among \emph{all} stakeholders of the DRAM standard, who may have conflicting goals and interests~\cite{patel2022case, patel2024rethinking, saroiu2022price, hassan2024smd}, and each new technique typically requires a new memory controller design.
+
+\titlename{}'s flexible memory control framework allows both DRAM vendors and system designers to enjoy improvements in collaboration and autonomy.
+First, DRAM vendors and system designers can collaborate beyond the DRAM standard~\cite{kim2020revisiting, patel2024rethinking, patel2022case, saroiu2022price, mutlu2024memory, mutlu2025memory, mutlu2022modern, mutlu2025modernprimerprocessingmemory}.
+Second, both gain autonomy.
+DRAM vendors can implement DRAM techniques as they see fit, such as in-DRAM computation or more efficient maintenance, \emph{without} approval from \emph{all} stakeholders of the DRAM standard.
+System designers can choose among DRAM chips from many vendors that implement different techniques, as performance, energy efficiency, and security needs change, without a new memory controller design.
+In turn, \titlename{} can enable a more innovative ecosystem that deploys new techniques to computing systems more rapidly, which benefits end users.
 
 \subsection{Research Impact}
-Decades of research propose DRAM techniques that improve performance, energy efficiency, and security~\citetechniques{}, yet few of them are adopted in real systems~\cite{mutlu2014research, patel2024rethinking}.
-\titlename{} lowers the barrier between such research and practice.
-We believe \titlename{} will inspire research in at least \newtext{six} directions\newtext{:
+We believe \titlename{}'s observation that many DRAM techniques share one command structure and one memory controller workflow structure will enable more DRAM techniques that improve performance, energy efficiency, and security.
+\titlename{} can help overcome the stagnation of ideas between research and industry adoption.
+\titlename{} enables research in three directions:
 (i)~deployable DRAM techniques,
-(ii)~combining techniques,
-(iii)~richer primitives,
-(iv)~programmable memory controller design,
-(v)~programmable DRAM chips, and
-(vi)~rethinking the memory interface}.
+(ii)~richer primitives, and
+(iii)~rethinking the memory interface.
 
 \noindent\textbf{Deployable DRAM techniques.}
-Researchers can design new techniques that target \titlename{}'s primitives and are deployable on systems that support \titlename{}, and use our open-source implementation to evaluate them.
-\titlename{} is freely available at \url{https://github.com/CMU-SAFARI/Terracotta}.
+\titlename{}'s primitives already capture 32 DRAM techniques from diverse domains~\citeanalyzedtechniques{}.
+\titlename{} provides a foundation that future techniques can use to propose approaches that need new DRAM commands or memory controller hardware support, and benefit from a faster path to adoption.
 
-\noindent\textbf{Combining techniques.}
-\titlename{} allows multiple techniques to run in one system.
-This motivates future work on how to choose, combine, and prioritize techniques at runtime based on workload behavior.
+% Composition of techniques: commented out (weakest direction).
+% \noindent\textbf{Composition of techniques.}
+% \titlename{} eases running multiple diverse techniques in one system.
+% Our MICRO 2026 paper evaluates a composition of a latency reduction technique, ChargeCache~\cite{hassan2016chargecache}, and a subarray-level parallelism technique, MASA~\cite{kim2012case}.
+% \titlename{} can enable researchers to study how different techniques interact when combined, to guide how to choose, combine, and prioritize techniques at runtime.
 
 \noindent\textbf{Richer primitives.}
-Our primitives may not capture all possible techniques.
-Two important extensions are coordination across banks, which processing-near-memory techniques require, and feedback from DRAM, which enables online profiling of retention and read disturbance characteristics.
-\newtext{Processing-near-memory techniques are a near-term target, because \titlename{}'s custom command extensions can already encode operations on predefined groups of banks, and only the memory controller needs to coordinate the banks.}
-
-\newtext{\noindent\textbf{Programmable memory controller design.}
-Our MICRO 2026 paper shows that reconfigurable logic, instead of programmable tables, supports richer control flow while largely preserving performance.
-Future work can explore this design space to balance flexibility and hardware cost.}
-
-\newtext{\noindent\textbf{Programmable DRAM chips.}
-Self-Managing DRAM~\cite{hassan2024smd} lets a DRAM chip perform maintenance operations autonomously.
-Combining it with \titlename{} could split a technique's control between the memory controller and the DRAM chip.
-A further step is a programmable DRAM chip whose control logic a vendor can update after deployment.}
+\titlename{} identifies three custom command primitives and four memory controller primitives from 32 DRAM techniques.
+\titlename{}'s memory controller primitives do \emph{not} coordinate across banks and do \emph{not} use feedback from DRAM.
+Extending the primitives with coordination across banks and feedback from DRAM can let \titlename{} support more DRAM techniques.
+Coordination across banks enables processing-near-memory techniques that perform the same operation across multiple banks~\cite{kwon2022system, he2020newton, lee20221ynm, yoon2025splitsync} or all banks~\cite{kwon202120nm, lee2021hardware, kim2025pimba} with a single command.
+Feedback from DRAM enables techniques that profile DRAM chips online, such as retention-aware refresh~\cite{liu2012raidr, qureshi2015avatar, patel2017reaper, khan2016parbor} and access latency reduction~\cite{lee2015adaptive, kim2018solar, lee2017design}, and read disturbance mitigations that adapt to variation across chips~\cite{olgun2026discord, olgun2026qrd}.
 
 \noindent\textbf{Rethinking the memory interface.}
-\newtext{Large language model workloads already change how researchers design memory interfaces (e.g., RoMe accesses DRAM at row granularity~\ncite{nam2026rome}), which calls for flexible interfaces.}
-\titlename{} shows that a small, one-time, structural change to the interface can replace many functional changes.
-We hope and expect this principle will inspire academia and industry to rethink how future memory interfaces, including those of emerging memory technologies, are standardized.
+\titlename{} shows that a small, one-time, structural change to the interface can replace repeated functional changes.
+Recent works rethink the memory interface for specific workloads (e.g., RoMe for large language models~\ncite{nam2026rome}) to improve the performance and energy efficiency of DRAM-based systems.
+We believe that future work that tailors the DRAM interface for key modern workloads, such as artificial intelligence and machine learning, can benefit from \titlename{}.
 
-\newtext{\noindent\textbf{References}
+We hope that \titlename{}'s flexible memory control framework inspires academia and industry to design DRAM techniques that mitigate the performance, energy efficiency, and security limitations of DRAM-based systems.
+To this end, \titlename{}'s source code and results are freely available at \url{https://github.com/CMU-SAFARI/Terracotta}, and our artifact holds all three artifact evaluation badges.
+
+\noindent\textbf{References}
 \begin{enumerate}[label={[\arabic*]}, leftmargin=*, itemsep=0pt, topsep=0pt, parsep=0pt]
 \footnotesize
-\item\label{nr:lin2025gpuhammer} C. S. Lin, J. Qu, and G. Saileshwar, ``GPUHammer: Rowhammer Attacks on GPU Memories are Practical,'' in \emph{USENIX Security}, 2025.
 \item\label{nr:nam2026rome} H. Nam, S. Baek, J. Kim, M. J. Kim, and J. H. Ahn, ``RoMe: Row Granularity Access Memory System for Large Language Models,'' in \emph{HPCA}, 2026.
-\end{enumerate}}
+\end{enumerate}
