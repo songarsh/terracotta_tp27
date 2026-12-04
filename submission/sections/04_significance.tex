@@ -2,7 +2,7 @@
 \section{Significance \& Long-Term Impact}
 \label{sec:impact}
 
-To our knowledge, \titlename{} is the first work that reduces the repeated DRAM interface and memory controller modifications that hinder the adoption of DRAM techniques.
+To our knowledge, \titlename{} is the first work that enables the adoption of many new DRAM techniques by reducing the DRAM interface and memory controller modifications that these techniques require.
 These modifications delay or prevent the performance, energy efficiency, and security benefits of new DRAM techniques from reaching both future and already-deployed computing systems.
 
 \noindent\textbf{Future computing systems.}
@@ -13,8 +13,8 @@ With \titlename{}, a technique reaches future systems through a custom command t
 Already-deployed systems \emph{cannot} adopt a new DRAM technique even after it is standardized.
 Yet, they may need new DRAM techniques for two reasons.
 First, the memory demands of workloads such as artificial intelligence and machine learning change~\cite{jouppi2021ten, jouppi2023tpu, boroumand2018google, boroumand2021google, ghose2019processing, kim2025pimba, ahn2015scalable, besta2021sisa, gu2025pim, he2025papi, park2024attacc}, which calls for new techniques that improve performance and energy efficiency.
-Second, researchers discover new DRAM vulnerabilities \emph{after} systems are deployed (e.g., RowPress~\cite{luo2023rowpress}, ColumnDisturb~\cite{yuksel2025columndisturb}, and DejaVu~\cite{luo2026dejavu}), and DRAM technology scaling worsens read disturbance~\cite{kim2020revisiting, mutlu2023fundamentally}, which calls for more efficient maintenance mechanisms.
-\titlename{} allows system designers to deploy memory controller support for such techniques post-fabrication.
+Second, researchers discover new DRAM vulnerabilities \emph{after} systems are deployed (e.g., RowPress~\cite{luo2023rowpress}, ColumnDisturb~\cite{yuksel2025columndisturb}, and DejaVu~\cite{luo2026dejavu}), and DRAM technology scaling worsens read disturbance~\cite{kim2020revisiting, mutlu2023fundamentally}, which calls for new and more efficient maintenance mechanisms.
+\titlename{} lets system designers deploy memory controller support for such techniques post-fabrication.
 
 As DRAM technology scaling continues and the memory demands of workloads change, the gap between identifying new solutions and deploying them must shrink.
 \titlename{} reduces this gap.
@@ -44,7 +44,7 @@ We believe \titlename{}'s observation that many DRAM techniques share one comman
 
 \noindent\textbf{Deployable DRAM techniques.}
 \titlename{}'s primitives already capture 32 DRAM techniques from diverse domains~\citeanalyzedtechniques{}.
-\titlename{} provides a foundation that researchers can use to propose techniques that need new DRAM commands or memory controller hardware support, and benefit from a faster path to adoption.
+\titlename{} provides a foundation for researchers to propose techniques that need new DRAM commands or memory controller support, and benefit from faster adoption.
 
 % Composition of techniques: commented out (weakest direction).
 % \noindent\textbf{Composition of techniques.}
@@ -62,7 +62,7 @@ Feedback from DRAM enables techniques that profile DRAM chips online, such as re
 \noindent\textbf{Rethinking the memory interface.}
 \titlename{} shows that a small, one-time, structural change to the interface can replace repeated functional changes.
 Recent works rethink the memory interface for specific workloads (e.g., RoMe for large language models~\ncite{nam2026rome}) to improve the performance and energy efficiency of DRAM-based systems.
-We believe that future work that tailors the DRAM interface for key modern workloads, such as artificial intelligence and machine learning, can benefit from \titlename{}.
+We believe that future work that tailors the DRAM interface for key modern workloads can benefit from \titlename{}.
 
 We hope that \titlename{}'s flexible memory control framework inspires academia and industry to design DRAM techniques that mitigate the performance, energy efficiency, and security limitations of DRAM-based systems.
 To this end, \titlename{}'s source code and results are freely available at \url{https://github.com/CMU-SAFARI/Terracotta}, and our artifact holds all three artifact evaluation badges.
